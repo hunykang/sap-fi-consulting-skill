@@ -1,0 +1,35 @@
+name: Sync source digests (manual)
+
+# 수동 실행 전용. sources/ 변경을 기록한 뒤 PR을 열어 사람이 검토한다.
+# 매일 자동 커밋하지 않는다 (docs/data-sync.md 원칙).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Record source digests
+        run: python scripts/sync_references.py --sources-dir sources --skill-dir .
+      - name: Open review PR if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add references/.sync-manifest.json references/SYNC_LOG.md
+          if git diff --staged --quiet; then echo "No changes"; exit 0; fi
+          BR="sync/$(date +%Y%m%d-%H%M)"
+          git checkout -b "$BR"
+          git commit -m "chore(skill): record source digests"
+          git push -u origin "$BR"
+          gh pr create --title "Review source changes ($BR)" \
+            --body "sources/ 변경이 감지되었습니다. references/*.md 반영 여부를 검토하세요."
