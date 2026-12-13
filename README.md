@@ -1,0 +1,112 @@
+# SAP FI & Cross-Module Consulting Skill
+
+SAP FI와 MM/SD/CO/PP/AA/TR/FSCM/Tax(DRC) 통합 컨설팅·진단·트러블슈팅을 위한
+AI 에이전트 스킬입니다. 설정값을 대신 결정하는 도구가 아니라, **회계적 영향 →
+분개 → 계정결정 → 에디션 차이 → 검증 절차**를 일관되게 안내합니다.
+
+## 구조
+
+```text
+sap-fi-consulting-skill/
+├── SKILL.md                         # 스킬 본체 (역할·원칙·답변 형식·라우팅)
+├── references/
+│   ├── 01-fi-core-architecture.md   # 전표, ACDOCA, Special G/L, 반제, F110, 발생엔진
+│   ├── 02-cross-module-integration.md # MM/SD/CO/PP/AA/TR ↔ FI
+│   ├── 03-edition-comparison.md     # ECC vs PCE vs Public Cloud(CBC)
+│   ├── 04-closing-and-tax.md        # 결산, 한국 세무/DRC
+│   └── 05-troubleshooting-patterns.md # 빈출 오류 플레이북
+├── config-map.json                  # 키워드 → 레퍼런스/Config Compare 인덱스
+├── scripts/
+│   ├── query_config_map.py          # 키워드 검색
+│   └── sync_references.py           # sources/ 변경 기록 (검토용)
+├── sources/                         # 본인이 작성한 요약 노트 (원문 복제 금지)
+├── docs/data-sync.md                # 데이터 갱신 운영 원칙
+└── .github/workflows/
+    ├── validate.yml                 # push/PR마다 구조 검증
+    └── sync-skill.yml               # 수동 실행: 변경 기록 → 검토 PR
+```
+
+## 설치
+
+### Claude Code (개인 전역)
+
+```bash
+git clone https://github.com/hunykang/sap-fi-consulting-skill.git ~/.claude/skills/sap-fi-consulting
+```
+
+Windows PowerShell:
+
+```powershell
+git clone https://github.com/hunykang/sap-fi-consulting-skill.git "$env:USERPROFILE\.claude\skills\sap-fi-consulting"
+```
+
+### Claude Code (특정 프로젝트만)
+
+```bash
+git clone https://github.com/hunykang/sap-fi-consulting-skill.git .claude/skills/sap-fi-consulting
+```
+
+설치 후 Claude Code를 다시 시작하면 SAP FI 관련 질문에서 자동으로 스킬이 로드됩니다.
+명시적으로 부르려면 `/sap-fi-consulting`을 입력합니다.
+
+### Claude.ai / Claude Desktop
+
+저장소를 ZIP으로 받아(폴더 최상위에 `SKILL.md`가 오도록) Settings → Capabilities →
+Skills에서 업로드합니다.
+
+### Cursor · 기타 에이전트
+
+Skills 기능이 없으면 프로젝트 규칙/시스템 지침에 다음을 추가합니다.
+
+```text
+Read sap-fi-consulting-skill/SKILL.md. Load only the reference file
+relevant to the question and follow its answer format.
+```
+
+## 사용 예시
+
+```text
+S/4HANA PCE에서 MIGO 후 GR/IR 잔액이 남았다.
+프로세스 단계별 분개, 확인할 계정결정, 증거 수집 순서로 진단해 줘.
+```
+
+```text
+Public Cloud에서 ABUMN이 안 보인다. 자산 이체는 어떻게 하고 ECC와 뭐가 다른가?
+```
+
+```text
+VF01 빌링 시 "계정결정 오류"가 난다. VKOA 점검 순서를 알려줘.
+```
+
+```text
+월결산 체크리스트를 MM→CO→FI 순서로 만들고 재실행 시 주의점을 표시해 줘.
+```
+
+질문에 **에디션(ECC/PCE/Public)·릴리스·오류 원문**을 같이 주면 답이 정확해집니다.
+
+### 키워드 검색 스크립트
+
+```bash
+python scripts/query_config_map.py --query OBYC
+python scripts/query_config_map.py --query F110 --json
+```
+
+## 업데이트 운영
+
+1. 새 지식은 `sources/`에 **본인이 요약한 노트**로 추가 (책·블로그 원문 복제 금지).
+2. GitHub Actions → *Sync source digests (manual)* 실행 → 변경 기록 PR 생성.
+3. PR에서 회계 분개·Public Cloud 가능 여부·출처를 검토하고 `references/*.md` 반영.
+4. SAP 릴리스 변경 시 `references/03-edition-comparison.md` 재검토,
+   Config Compare 변경은 `config-map.json`에 URL·확인일 기록.
+
+## 범위와 면책
+
+교육·분석 보조용입니다. 실제 전기·세무신고·회계정책·권한 변경은 고객의 SAP 릴리스,
+설정, 현지 법규와 승인 절차로 검증해야 합니다. `(확인 필요)` 표시 항목은 시스템에서
+확인 후 사용하세요.
+
+## 참고 자료
+
+- SAP Help Portal: <https://help.sap.com/>
+- SAP Config Compare: <https://hunykang.github.io/sap-config-compare/>
+- Wikidocs hksap FI 시리즈 (Configuring / Usermenu / Process Guide, 프로젝트 일지, 테크트리)
