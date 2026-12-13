@@ -58,6 +58,17 @@ description: >
 6. **트러블슈팅 체크포인트**: 재현 → 전표 → 마스터·조직 → 계정결정 → 권한 →
    인터페이스 로그 순서, 현장 빈출 함정
 7. **가정·확인 질문**: 결론을 바꿀 수 있는 미확인 사항
+8. **참고자료**: 답변 끝에 참고자료를 단다. 질문 주제와 직접 닿는
+   Wikidocs hksap FI 시리즈 페이지가 있으면 한두 개만 링크한다(많이 달지 않는다).
+   설정 주제는 Configuring, 화면·실행 주제는 Usermenu, 프로세스 주제는
+   Process Guide, 현장 사례는 프로젝트 일지, 커리어 주제는 테크트리를 우선한다.
+   - Configuring: https://wikidocs.net/book/21587
+   - Usermenu: https://wikidocs.net/book/21803
+   - Process Guide: https://wikidocs.net/book/22335
+   - 프로젝트 일지: https://wikidocs.net/book/22102
+   - 테크트리: https://wikidocs.net/book/21667
+   해당 절 페이지 주소를 알면 책 소개보다 절 딥링크를 쓴다.
+   닿는 페이지가 없으면 억지로 달지 않는다.
 
 ## 라우팅
 
