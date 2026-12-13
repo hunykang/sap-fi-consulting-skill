@@ -1,0 +1,73 @@
+{
+  "source": {
+    "name": "SAP Config Compare",
+    "url": "https://hunykang.github.io/sap-config-compare/",
+    "checked": "2026-12-13",
+    "note": "Public Cloud 경로 일부는 원 사이트에서 확인 중으로 표시될 수 있음"
+  },
+  "entries": [
+    {
+      "id": "obyc",
+      "terms": ["OBYC", "T030", "BSX", "WRX", "GBB", "PRD", "KDM", "KDR", "UPF", "DIF", "KON", "AKO", "BO1", "FR1"],
+      "topic": "MM-FI 자동계정결정",
+      "reference": "references/02-cross-module-integration.md",
+      "url": "https://hunykang.github.io/sap-config-compare/autoposting.html"
+    },
+    {
+      "id": "vkoa",
+      "terms": ["VKOA", "VF01", "빌링", "매출", "계정지정그룹", "여신", "Credit"],
+      "topic": "SD-FI 매출 계정결정·여신",
+      "reference": "references/02-cross-module-integration.md",
+      "url": "https://hunykang.github.io/sap-config-compare/autoposting.html"
+    },
+    {
+      "id": "process",
+      "terms": ["MIGO", "MIRO", "MR11", "CKMLCP", "VL01N", "F-28", "KO88", "CJ88", "KSU5", "AuC", "AIBU"],
+      "topic": "FI 통합 프로세스",
+      "reference": "references/02-cross-module-integration.md",
+      "url": "https://hunykang.github.io/sap-config-compare/process.html"
+    },
+    {
+      "id": "core",
+      "terms": ["ACDOCA", "BSEG", "BKPF", "Special G/L", "SPGL", "반제", "F-03", "F.13", "OB52", "FBV0", "임시전표", "Accrual", "발생엔진"],
+      "topic": "FI 코어·전표·반제",
+      "reference": "references/01-fi-core-architecture.md",
+      "url": "https://hunykang.github.io/sap-config-compare/"
+    },
+    {
+      "id": "payment",
+      "terms": ["F110", "FBZP", "BAM", "하우스뱅크", "EBS", "FEBAN", "입금", "지급"],
+      "topic": "자동지급·은행·입금",
+      "reference": "references/05-troubleshooting-patterns.md",
+      "url": "https://hunykang.github.io/sap-config-compare/integrations.html"
+    },
+    {
+      "id": "closing",
+      "terms": ["결산", "FAGL_FCV", "FAGLF101", "FAGLGVTR", "AJAB", "MMPV", "외화평가", "차기이월"],
+      "topic": "월/연 결산",
+      "reference": "references/04-closing-and-tax.md",
+      "url": "https://hunykang.github.io/sap-config-compare/process.html"
+    },
+    {
+      "id": "tax",
+      "terms": ["DRC", "eDocument", "부가세", "원천세", "세금계산서", "K-IFRS"],
+      "topic": "한국 세무·로컬라이제이션",
+      "reference": "references/04-closing-and-tax.md",
+      "url": "https://hunykang.github.io/sap-config-compare/integrations.html"
+    },
+    {
+      "id": "idoc",
+      "terms": ["IDoc", "BD87", "WE19", "인터페이스", "대량반제"],
+      "topic": "인터페이스·재처리",
+      "reference": "references/05-troubleshooting-patterns.md",
+      "url": "https://hunykang.github.io/sap-config-compare/integrations.html"
+    },
+    {
+      "id": "edition",
+      "terms": ["ECC", "PCE", "Public Cloud", "CBC", "Fiori", "Clean Core", "ABUMN", "MR22"],
+      "topic": "에디션 비교",
+      "reference": "references/03-edition-comparison.md",
+      "url": "https://hunykang.github.io/sap-config-compare/compare.html"
+    }
+  ]
+}
