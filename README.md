@@ -9,6 +9,7 @@ AI 에이전트 스킬입니다. 설정값을 대신 결정하는 도구가 아�
 ```text
 sap-fi-consulting-skill/
 ├── SKILL.md                         # 스킬 본체 (역할·원칙·답변 형식·라우팅)
+├── AGENTS.md                        # 범용 진입점 (Codex·Cursor 등 에이전트용)
 ├── references/
 │   ├── 01-fi-core-architecture.md   # 전표, ACDOCA, Special G/L, 반제, F110, 발생엔진
 │   ├── 02-cross-module-integration.md # MM/SD/CO/PP/AA/TR ↔ FI
@@ -20,7 +21,9 @@ sap-fi-consulting-skill/
 │   ├── query_config_map.py          # 키워드 검색
 │   └── sync_references.py           # sources/ 변경 기록 (검토용)
 ├── sources/                         # 본인이 작성한 요약 노트 (원문 복제 금지)
-├── docs/data-sync.md                # 데이터 갱신 운영 원칙
+├── docs/
+│   ├── data-sync.md                 # 데이터 갱신 운영 원칙
+│   └── chatgpt-and-agents.md        # ChatGPT GPTs·Codex·기타 에이전트 사용법
 └── .github/workflows/
     ├── validate.yml                 # push/PR마다 구조 검증
     └── sync-skill.yml               # 수동 실행: 변경 기록 → 검토 PR
@@ -53,6 +56,19 @@ git clone https://github.com/hunykang/sap-fi-consulting-skill.git .claude/skills
 
 저장소를 ZIP으로 받아(폴더 최상위에 `SKILL.md`가 오도록) Settings → Capabilities →
 Skills에서 업로드합니다.
+
+### ChatGPT (GPTs) · Codex · 기타 에이전트
+
+Claude가 아닌 환경에서도 같은 내용을 쓸 수 있습니다. 자세한 방법은
+[docs/chatgpt-and-agents.md](docs/chatgpt-and-agents.md)에 정리해 뒀습니다.
+
+- **ChatGPT GPTs**: 맞춤 GPT 지침에 문서 안의 복사용 블록을 붙여넣고,
+  지식(Knowledge)에 `SKILL.md`와 `references/*.md`를 업로드
+- **ChatGPT 일반 대화**: 저장소 ZIP이나 `SKILL.md`를 첨부하고 규칙대로 답하라고 지시
+- **OpenAI Codex 등 코딩 에이전트**: 저장소를 클론하면 루트 `AGENTS.md`가
+  자동으로 `SKILL.md`로 라우팅
+- **Gemini CLI · Cursor · Copilot**: 각 도구 규칙 파일에
+  "`SKILL.md`를 먼저 읽고 따른다" 한 줄 연결
 
 ### Cursor · 기타 에이전트
 
