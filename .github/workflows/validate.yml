@@ -1,0 +1,40 @@
+name: Validate skill
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check required files
+        run: |
+          test -s SKILL.md
+          test -s README.md
+          for file in references/0*.md; do test -s "$file"; done
+      - name: Check SKILL.md frontmatter
+        run: |
+          head -1 SKILL.md | grep -qx -- '---'
+          grep -q '^name: sap-fi-consulting$' SKILL.md
+          grep -q '^description:' SKILL.md
+      - name: Check routed references exist
+        run: |
+          for ref in $(grep -o 'references/[0-9][0-9]-[a-z-]*\.md' SKILL.md | sort -u); do
+            test -s "$ref" || { echo "Missing $ref"; exit 1; }
+          done
+      - name: Check JSON map and query script
+        run: |
+          python -m json.tool config-map.json >/dev/null
+          python scripts/query_config_map.py --query OBYC
+          python - <<'EOF'
+          import json, pathlib
+          data = json.loads(pathlib.Path("config-map.json").read_text(encoding="utf-8"))
+          for e in data["entries"]:
+              assert pathlib.Path(e["reference"]).is_file(), e["reference"]
+          print("config-map references OK")
+          EOF
