@@ -125,4 +125,4 @@ python scripts/query_config_map.py --query F110 --json
 
 - SAP Help Portal: <https://help.sap.com/>
 - SAP Config Compare: <https://hunykang.github.io/sap-config-compare/>
-- Wikidocs hksap FI 시리즈 (Configuring / Usermenu / Process Guide, 프로젝트 일지, 테크트리)
+- Wikidocs hksap FI 시리즈: [Configuring](https://wikidocs.net/book/21587) / [Usermenu](https://wikidocs.net/book/21803) / [Process Guide](https://wikidocs.net/book/22335) / [프로젝트 일지](https://wikidocs.net/book/22102) / [테크트리](https://wikidocs.net/book/21667)
