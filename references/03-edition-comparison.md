@@ -31,6 +31,22 @@
 - **Public**: 레거시 단가 조정 T-code가 노출되지 않을 수 있어 가격 변경 앱과 허용된
   이동유형(예: `501`/`521`) 조합 등 승인된 절차로 처리 (시나리오별 확인 필요).
 
+### 생산오더 실제원가 · 오더 재평가 (`CON2`)
+
+| 항목 | ECC / PCE | Public Cloud |
+|---|---|---|
+| 오더 실제단가 재평가 | `CON2` (개별 `CON1`)로 오더 투입 활동을 실제 활동단가로 재평가 | **미제공.** 향후 제공 계획 없음 (SAP KBA 2959209, 3637158) |
+| 오더 정산 | `KO88`/`CO88` | *Run Actual Settlement*, *Settle Orders – Optimized*, *Schedule Product Costing Jobs* 템플릿 (앱 ID 확인 필요) |
+| 실제원가 반영 경로 | 오더 재평가 후 정산, 또는 자재원장 `CKMLCP` | Actual Costing(`33Q`) 실행에서 활동 소비를 실제단가로 재평가 → 자재원장·재고·매출원가 반영. 오더 원가는 그대로 |
+| 생산원가 회계 방식 | 기간 말 정산 중심 | `3F0` Event-Based Production Accounting (BEI 후속. BEI는 2408 deprecated, 2602 decommission 예정). `3F0`/BEI도 오더 재평가 없음 |
+
+- **함정**: "Public에서도 생산오더 실제원가 정산이 된다"는 말은 정산·Actual Costing을 가리킬 때가 많다.
+  CON2식 오더 재평가와 구분한다. 오더 단위 실제단가 리포트가 요건이면 Public 갭으로 식별하고,
+  KBA 3637158의 우회안을 검토한다.
+- 이벤트 기반 결과분석 키를 쓰는 오더, 또는 *Production Settlement in Parallel Ledgers* job으로
+  정산한 오더는 실제 정산 앱에서 오류 `KD136`이 날 수 있다 (KBA 확인 필요).
+- 근거는 SAP KBA 검색 요약 기준(2026-12 확인)이며, KBA 원문과 테넌트의 활성 scope item으로 재검증한다.
+
 ### eDocument / DRC · 워크플로 · AI
 - 세무당국 승인 eDocument는 원문 취소 대신 정정 문서. 표준 취소 제한을 BAdI로 우회하면
   승인 상태와 취소 상태가 불일치할 위험.
