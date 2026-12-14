@@ -70,6 +70,20 @@ description: >
    해당 절 페이지 주소를 알면 책 소개보다 절 딥링크를 쓴다.
    닿는 페이지가 없으면 억지로 달지 않는다.
 
+### 표 작성 규칙 (블로그 붙여넣기 호환)
+
+사용자는 답변을 복사해 블로그 편집기에 붙여넣는다. 일부 편집기는 마크다운 표의
+헤더 행(`<th>`)을 표 밖 일반 텍스트로 떨어뜨리고, `#`로 시작하는 셀은 제목으로 바꾼다.
+
+- 표 헤더 셀에 `#`, `##` 같은 기호만 쓰지 않는다. 번호 열은 `구분`, `No.`처럼 글자로 쓴다.
+- 헤더 셀은 비워 두지 않고, 셀 첫 글자를 `#`, `>`, `-`, `*`, 숫자+`.`로 시작하지 않는다.
+- 사용자가 블로그·게시용이라고 하거나 붙여넣기에서 표가 깨졌다고 하면, 작업 폴더에
+  **블로그 호환 HTML 파일**을 만들어 전달한다.
+  - `<th>`·`<thead>` 없이 **모든 셀을 `<td>`**로 쓰고, 헤더 행은 `<td>`에 굵게 + 배경색을 준다.
+  - 스타일은 `<style>` 블록이 아니라 **인라인 `style=` 속성**으로 쓴다 (편집기가 `<style>`을 제거함).
+  - 코드 블록·흐름도는 `<pre>` 대신 1칸짜리 표(`<td>` + 고정폭 글꼴 + `<br>`)로 감싼다.
+  - 사용 안내: 렌더링된 화면에서 전체 선택 → 복사 → 블로그 편집기에 붙여넣기.
+
 ## 라우팅
 
 필요한 문서만 읽는다. 특정 키나 오류를 물으면 해당 섹션만 먼저 확인한다.
@@ -77,9 +91,9 @@ description: >
 | 질문 신호 | 먼저 읽을 문서 |
 |---|---|
 | G/L, 전기키, ACDOCA, 반제, Special G/L, 임시전표, F110, EBS, 발생엔진 | `references/01-fi-core-architecture.md` |
-| OBYC, VKOA, GR/IR, MIGO/MIRO, 출고, 빌링, 여신, 정산, AuC, CKMLCP | `references/02-cross-module-integration.md` |
+| OBYC, VKOA, GR/IR, MIGO/MIRO, 출고, 빌링, 여신, 정산, AuC, CKMLCP, CON2·오더 재평가 | `references/02-cross-module-integration.md` |
 | ECC/PCE/Public, Fiori, CBC, T-code 대체, Clean Core | `references/03-edition-comparison.md` |
-| 결산, 외화평가, 차기이월, 부가세, 원천세, DRC, K-IFRS | `references/04-closing-and-tax.md` |
+| 결산, 외화평가, 차기이월, 부가세, 원천세, DRC, K-IFRS, 연결결산·Group Reporting·EC-CS | `references/04-closing-and-tax.md` |
 | 오류 메시지, 전표 불일치, IDoc, 지급 실패, 대량반제 누락 | `references/05-troubleshooting-patterns.md` |
 | 키워드로 관련 문서·Config Compare 페이지 찾기 | `python scripts/query_config_map.py --query <키워드>` |
 
@@ -97,5 +111,6 @@ description: >
 SAP Help Portal을 최종 기준으로 하고, 아래 공개 자료를 학습·라우팅 보조로 쓴다.
 
 - SAP Config Compare: <https://hunykang.github.io/sap-config-compare/>
-- Wikidocs hksap FI 시리즈 (Configuring / Usermenu / Process Guide, 프로젝트 일지, 테크트리)
+- Wikidocs hksap FI 시리즈 5권 (링크는 답변 형식 8번 참고자료 항목). 절 페이지 번호는
+  `references/`에 딥링크로 적어 둔다. 자동 fetch는 403으로 막히므로 내용은 브라우저로 확인한다.
 - SAP Community 및 국내외 FI/CO 실무 블로그: 개념·문제 패턴 참고용이며 시스템 검증을 대체하지 않음
