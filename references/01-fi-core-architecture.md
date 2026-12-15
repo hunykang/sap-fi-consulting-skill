@@ -58,6 +58,14 @@ line-item 원장으로 통합한다. `BKPF`는 전표 헤더, `BSEG`는 호환�
   - 전액 전기(Full Posting): 직전 기간 발생액을 부호 반전 후 당기 금액을 전기 →
     수기 역분개를 추가하면 **이중 반전**.
   - 차액 전기(Delta Posting): 증감 차액만 전기 → 역분개 없음.
+  - 두 갈래를 구분한다. **수기 발생(Manual Accruals)**은 계약형 기준 데이터를
+    발생 객체(accrual object)로 만들고 기간 실행(`ACEPOSTINGRUN`, 애플리케이션
+    컴포넌트 `ACAC`)으로 전기한다. **구매오더 발생(Purchase Order Accruals)**은
+    구매오더 품목이 발생 객체로 넘어와 계획원가(`PLNCST`)에서 실제원가(`ACTCST`)를
+    뺀 차액(`ACCRL`, 음수면 0)을 기간 발생액으로 계산한다. 입고·송장이 이미
+    비용을 잡은 부분까지 다시 발생시키면 이중 계상이 된다.
+  - S/4HANA 발생엔진 전기는 Universal Journal(`ACDOCA`) 라인아이템으로만
+    저장되므로, 대사할 때는 발생 객체 잔액과 `ACDOCA` 전기 내역을 함께 본다.
 
 ## 7. Business Partner · CVI
 
