@@ -2,7 +2,7 @@
   "source": {
     "name": "SAP Config Compare",
     "url": "https://hunykang.github.io/sap-config-compare/",
-    "checked": "2026-12-14",
+    "checked": "2026-12-15",
     "note": "Public Cloud 경로 일부는 원 사이트에서 확인 중으로 표시될 수 있음"
   },
   "entries": [
@@ -85,7 +85,11 @@
         "FBV0",
         "임시전표",
         "Accrual",
-        "발생엔진"
+        "발생엔진",
+        "ACEPOSTINGRUN",
+        "Purchase Order Accruals",
+        "구매오더 발생",
+        "Manual Accruals"
       ],
       "topic": "FI 코어·전표·반제",
       "reference": "references/01-fi-core-architecture.md",
@@ -123,7 +127,11 @@
         "EC-CS",
         "ACDOCU",
         "ICMR",
-        "Trading Partner"
+        "Trading Partner",
+        "AFC",
+        "Advanced Financial Closing",
+        "Central Task Model",
+        "결산 작업 모델"
       ],
       "topic": "월/연 결산",
       "reference": "references/04-closing-and-tax.md",
@@ -137,7 +145,10 @@
         "부가세",
         "원천세",
         "세금계산서",
-        "K-IFRS"
+        "K-IFRS",
+        "eDocument Cockpit",
+        "전자세금계산서",
+        "Business Place"
       ],
       "topic": "한국 세무·로컬라이제이션",
       "reference": "references/04-closing-and-tax.md",
@@ -166,7 +177,10 @@
         "Fiori",
         "Clean Core",
         "ABUMN",
-        "MR22"
+        "MR22",
+        "Journal Entry Agent",
+        "Joule",
+        "Manage Journal Entry Proposals"
       ],
       "topic": "에디션 비교",
       "reference": "references/03-edition-comparison.md",
