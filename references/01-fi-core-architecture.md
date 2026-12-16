@@ -7,6 +7,37 @@ S/4HANA에서는 Universal Journal `ACDOCA`가 G/L, CO, AA, ML 데이터를 단�
 line-item 원장으로 통합한다. `BKPF`는 전표 헤더, `BSEG`는 호환성과 일부 전표 항목
 조회에 쓰이며, 실제 사용 가능 필드는 릴리스와 앱/CDS에 따라 확인한다.
 
+- **입력뷰(entry view) vs 원장뷰(ledger/G/L view)**: `BSEG`는 입력한 그대로의
+  전표 항목(항목번호 `BUZEI` 3자리, 전표당 최대 999건)이고, `ACDOCA`는 원장
+  (`RLDNR`)별로 문서분할과 원장 특정 전기가 반영된 항목(항목번호 `DOCLN` 6자리)이다.
+  두 뷰의 줄 수가 다른 것은 오류가 아니다. 원장뷰에서 분할돼 늘어난 줄을
+  매입채무 미결항목이 하나 더 생긴 것으로 읽지 않는다. 미결항목·반제·지급
+  상세는 입력뷰 쪽, 원장·세그먼트·손익센터 기준 잔액은 원장뷰 쪽으로 본다.
+- **선행원장·병행원장**: 선행원장(표준 기본값 `0L`)은 모든 회사코드에 배정되고
+  같은 회계연도 변형을 쓰며, 연결결산(Group Reporting)의 기준이다. 병행원장은
+  IFRS와 현지 회계기준처럼 회계원칙별로 금액을 따로 계산·저장한다. 표준원장은
+  스코핑이 끝나면 추가·삭제할 수 없으므로, 필요 없는 원장을 미리 켜 두면
+  결산을 모든 표준원장에서 실행해야 하는 부담만 남는다.
+- **Universal Parallel Accounting(UPA)**: 원장별로 원가 요율·배부·정산 규칙·
+  자재 가격까지 다르게 평가하는 기능이다. Public Cloud에서는 항상 활성화돼
+  있고, PCE·on-premise에서는 비즈니스 기능으로 활성화한다(활성화 여부 확인 필요).
+  UPA가 없으면 병행원장도 선행원장 평가액을 그대로 가져오는 경우가 있어,
+  원장 간 금액이 같다고 해서 설정이 틀린 것은 아니다.
+- **확장원장(extension ledger)**: 표준원장에 배정돼 관리회계용 차이(delta) 항목만
+  저장하고 법정 보고에는 영향을 주지 않는다. Public Cloud 기본값은 관리회계
+  확장원장 `0C`와 약정(commitment) 확장원장 `0E`다. 확장원장 보고는 기준
+  표준원장과 확장원장을 합쳐 보여주므로, `ACDOCA`에서 확장원장 행만 합산하면
+  기준원장에서 상속되는 금액이 빠져 잔액이 틀린다.
+- **그룹평가원장 `4G`**: 회사 간 거래의 이익을 거래 단위로 제거해 그룹 관점
+  관리 보고를 만드는 원장이다. 연결결산의 기준은 선행원장이므로 `4G`를
+  연결결산 기준으로 쓰지 않는다. Public Cloud에서는 초기 스코핑 때 스콥
+  아이템 `5W2`로만 추가할 수 있고 삭제는 지원되지 않는다(지원 범위는
+  SAP Note 3100892·3093830 확인).
+
+출처: SAP Community, Ledger Setup and its Role in Management Accounting in
+SAP S/4HANA Cloud
+<https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/ledger-setup-and-its-role-in-management-accounting-in-sap-s-4hana-cloud/ba-p/14299804>
+
 ## 2. 조직구조와 글로벌 세팅
 
 - **글로벌 기본**: 국가 정의(`OY01` – 일자 포맷, 소수점, Tax Procedure),
