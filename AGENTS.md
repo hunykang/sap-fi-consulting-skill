@@ -50,3 +50,8 @@ source of truth; this file only routes you to it.
 7. 참고자료 링크는 우리 책(위키독스 5권·config 사이트) 중 닿는 페이지만
    한두 개 단다. 절 딥링크를 알면 책 소개보다 절 링크를 우선한다.
 8. 커밋 메시지는 무엇을 왜 바꿨는지 한 줄로 쓴다.
+9. 커밋 author는 이름 "hksap", 메일은 GitHub noreply 메일만 쓴다.
+   실명·회사 메일을 커밋 author에 찍지 않는다. 작업 전에
+   `git config user.name "hksap"`와
+   `git config user.email "76808644+hunykang@users.noreply.github.com"`를
+   확인한다.
