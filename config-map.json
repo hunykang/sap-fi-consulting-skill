@@ -173,7 +173,13 @@
         "K-IFRS",
         "eDocument Cockpit",
         "전자세금계산서",
-        "Business Place"
+        "Business Place",
+        "Statutory Reporting",
+        "확장원천세",
+        "Extended Withholding Tax",
+        "WITH_ITEM",
+        "지급명세서",
+        "원천징수이행상황신고서"
       ],
       "topic": "한국 세무·로컬라이제이션",
       "reference": "references/04-closing-and-tax.md",
