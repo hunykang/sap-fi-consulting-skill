@@ -151,7 +151,12 @@
         "AFC",
         "Advanced Financial Closing",
         "Central Task Model",
-        "결산 작업 모델"
+        "결산 작업 모델",
+        "Closing cockpit",
+        "FCC",
+        "Schedule Manager",
+        "SCMA",
+        "Application Job"
       ],
       "topic": "월/연 결산",
       "reference": "references/04-closing-and-tax.md",
