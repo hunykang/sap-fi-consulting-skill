@@ -2,7 +2,7 @@
   "source": {
     "name": "SAP Config Compare",
     "url": "https://hunykang.github.io/sap-config-compare/",
-    "checked": "2026-12-15",
+    "checked": "2026-12-16",
     "note": "Public Cloud 경로 일부는 원 사이트에서 확인 중으로 표시될 수 있음"
   },
   "entries": [
@@ -89,7 +89,27 @@
         "ACEPOSTINGRUN",
         "Purchase Order Accruals",
         "구매오더 발생",
-        "Manual Accruals"
+        "Manual Accruals",
+        "Universal Journal",
+        "입력뷰",
+        "entry view",
+        "원장뷰",
+        "ledger view",
+        "DOCLN",
+        "BUZEI",
+        "선행원장",
+        "leading ledger",
+        "병행원장",
+        "parallel ledger",
+        "UPA",
+        "Universal Parallel Accounting",
+        "확장원장",
+        "extension ledger",
+        "그룹평가원장",
+        "0L",
+        "0C",
+        "0E",
+        "4G"
       ],
       "topic": "FI 코어·전표·반제",
       "reference": "references/01-fi-core-architecture.md",
