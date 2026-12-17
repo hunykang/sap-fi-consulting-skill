@@ -62,13 +62,11 @@ description: >
    Wikidocs hksap FI 시리즈 페이지가 있으면 한두 개만 링크한다(많이 달지 않는다).
    설정 주제는 Configuring, 화면·실행 주제는 Usermenu, 프로세스 주제는
    Process Guide, 현장 사례는 프로젝트 일지, 커리어 주제는 테크트리를 우선한다.
-   - Configuring: https://wikidocs.net/book/21587
-   - Usermenu: https://wikidocs.net/book/21803
-   - Process Guide: https://wikidocs.net/book/22335
-   - 프로젝트 일지: https://wikidocs.net/book/22102
-   - 테크트리: https://wikidocs.net/book/21667
-   해당 절 페이지 주소를 알면 책 소개보다 절 딥링크를 쓴다.
-   닿는 페이지가 없으면 억지로 달지 않는다.
+   - **책 소개(`wikidocs.net/book/…`) 링크는 달지 않는다.** 내용으로 바로 가는
+     절 페이지(`https://wikidocs.net/<번호>`)만 단다.
+   - 절 번호는 `references/06-wikidocs-index.md` 색인에서 찾는다.
+     표기 예: `Configuring 02-23. 회계전표 대체: https://wikidocs.net/449008`
+   - 색인에 닿는 절이 없으면 억지로 달지 않는다.
 
 ### 표 작성 규칙 (블로그 붙여넣기 호환)
 
@@ -95,6 +93,7 @@ description: >
 | ECC/PCE/Public, Fiori, CBC, T-code 대체, Clean Core | `references/03-edition-comparison.md` |
 | 결산, 외화평가, 차기이월, 부가세, 원천세, DRC, K-IFRS, 연결결산·Group Reporting·EC-CS | `references/04-closing-and-tax.md` |
 | 오류 메시지, 전표 불일치, IDoc, 지급 실패, 대량반제 누락 | `references/05-troubleshooting-patterns.md` |
+| 참고자료에 달 Wikidocs 절 링크 | `references/06-wikidocs-index.md` |
 | 키워드로 관련 문서·Config Compare 페이지 찾기 | `python scripts/query_config_map.py --query <키워드>` |
 
 ## 핵심 진단 모델
@@ -111,6 +110,6 @@ description: >
 SAP Help Portal을 최종 기준으로 하고, 아래 공개 자료를 학습·라우팅 보조로 쓴다.
 
 - SAP Config Compare: <https://hunykang.github.io/sap-config-compare/>
-- Wikidocs hksap FI 시리즈 5권 (링크는 답변 형식 8번 참고자료 항목). 절 페이지 번호는
-  `references/`에 딥링크로 적어 둔다. 자동 fetch는 403으로 막히므로 내용은 브라우저로 확인한다.
+- Wikidocs hksap FI 시리즈 5권 (링크 규칙은 답변 형식 8번 참고자료 항목). 절 페이지 번호는
+  `references/06-wikidocs-index.md`에 적어 둔다. 자동 fetch는 403으로 막히므로 내용은 브라우저로 확인한다.
 - SAP Community 및 국내외 FI/CO 실무 블로그: 개념·문제 패턴 참고용이며 시스템 검증을 대체하지 않음

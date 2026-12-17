@@ -253,6 +253,19 @@
       "topic": "Business Partner·CVI 동기화",
       "reference": "references/01-fi-core-architecture.md",
       "url": "https://hunykang.github.io/sap-config-compare/"
+    },
+    {
+      "id": "wikidocs-index",
+      "terms": [
+        "위키독스",
+        "Wikidocs",
+        "참고자료",
+        "절 링크",
+        "딥링크"
+      ],
+      "topic": "참고자료용 Wikidocs 절 색인",
+      "reference": "references/06-wikidocs-index.md",
+      "url": "https://hunykang.github.io/sap-config-compare/"
     }
   ]
 }

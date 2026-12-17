@@ -151,5 +151,5 @@ S/4HANA에서는 고객·공급업체를 Business Partner(BP)로 생성·변경�
 
 - SAP Help Portal: <https://help.sap.com/>
 - SAP Config Compare의 Table/CDS View, UserMenu, Process 섹션
-- Wikidocs: [Configuring Guide](https://wikidocs.net/book/21587),
-  [Usermenu Guide](https://wikidocs.net/book/21803)
+- Wikidocs 절 링크: `references/06-wikidocs-index.md` 색인에서 주제에 맞는 절을 고른다
+  (예: Configuring 02-21. 전표분할 설정 https://wikidocs.net/449006)
