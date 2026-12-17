@@ -58,6 +58,22 @@
   하고, 제안은 바로 전기되지 않고 *Manage Journal Entry Proposals* 앱에서
   담당자가 검토·수정·확인한 뒤 전기한다. 가용 범위(릴리스·자격)는 SAP 담당
   확인이 필요하다 (SAP Help Portal, Working with the Agent).
+- **AI-Assisted Error Resolution for Product Cost Accounting(Public 2608)**:
+  제품원가·원가회계 처리 중 발생한 오류를 Intelligent Situation Handling
+  알림과 *My Home* To-Do로 알려 주거나, Joule에 회사코드 단위로 오류를
+  물어 목록을 본다. Joule이 원인 분석과 단계별 해결 안내를 제시하지만
+  전기를 대신하지는 않으므로, 안내대로 마스터·설정을 고친 뒤 담당자가
+  재처리한다. SAP Finance 2608 소개는 배부·내부 정산·기말 결산 작업의
+  오류까지 범위로 적고, 제품원가 쪽은 스콥 아이템 `3F0`(Event-Based
+  Production Accounting) 오류와 연결된다. 실제 대상 오류 유형과 Joule
+  가용 릴리스는 테넌트 기준으로 확인 필요 (SAP Community, Finance in
+  SAP Cloud ERP 2608; SAP UX Q3/2026 Update Part 2).
+- **AI-Assisted Payment Exception Analysis(Public 2608)**: 지급 제안
+  실행 뒤 남은 지급 오류를 *Revise Payment Proposals* 앱에서 분석해
+  원인과 단계별 해결 안내를 제시한다. AP 담당자가 지급 로그를 한 줄씩
+  뒤지는 대신 고칠 곳부터 보는 용도이며, 지급 실행·승인 자체를
+  대신하지는 않는다. ECC/PCE의 `F110` 로그 분석과 혼동하지 않는다
+  (SAP Community, SAP UX Q3/2026 Update Part 2).
 
 ## 3. 답변 템플릿
 
