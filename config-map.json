@@ -2,7 +2,7 @@
   "source": {
     "name": "SAP Config Compare",
     "url": "https://hunykang.github.io/sap-config-compare/",
-    "checked": "2026-12-17",
+    "checked": "2026-12-18",
     "note": "Public Cloud 경로 일부는 원 사이트에서 확인 중으로 표시될 수 있음"
   },
   "entries": [
@@ -232,7 +232,17 @@
         "AI-Assisted Payment Exception Analysis",
         "지급 예외 분석",
         "Revise Payment Proposals",
-        "2608"
+        "2608",
+        "Margin Analysis",
+        "프로젝트 재무 보고서",
+        "Project Profitability",
+        "F2794",
+        "F7479",
+        "F8698",
+        "F9661",
+        "YPS2",
+        "semantic tag",
+        "Sync with Finance"
       ],
       "topic": "에디션 비교",
       "reference": "references/03-edition-comparison.md",
