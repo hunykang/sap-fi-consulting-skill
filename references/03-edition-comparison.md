@@ -75,6 +75,36 @@
   대신하지는 않는다. ECC/PCE의 `F110` 로그 분석과 혼동하지 않는다
   (SAP Community, SAP UX Q3/2026 Update Part 2).
 
+### 프로젝트 재무 보고서 · Margin Analysis (Public)
+
+- Public의 Margin Analysis는 Universal Journal(`ACDOCA`) 기반이라 원가·수익이
+  전기 시점에 시장세그먼트까지 붙어, 기간 말 별도 정산 없이 재무와 맞는다.
+  계획 데이터도 Universal Journal 쪽(`ACDOCP`)에서 읽으므로, 고객 프로젝트
+  계획이 안 보이면 먼저 *Sync with Finance*(진행 중 계획)·*Update Baseline*
+  (기준 계획) 동기화부터 확인한다. EAC는 *Review Customer Projects*(`F1659`)에서
+  ETC를 고친 뒤 *Transfer Project Forecast to Finance*(`F7292`)로 넘겨야
+  계획 범주 `PRO03`로 반영된다.
+- 주요 앱: *Project Profitability Overview*(`F2794`, 매출·마진·WIP KPI,
+  회사코드 통화만 지원), *Project Financial Booklet – Professional Services*
+  (`F7479`), *Project Financial Booklet – Projects with Revenue*(`F8698`,
+  ETO·프로젝트 기반 판매), *Projects – Plan/Actuals (New Version)*(`F9661`,
+  전 프로젝트 유형의 G/L 전표·잔액). 투자 프로젝트용 booklet(`F9819`)은
+  2702 예정으로 소개됐으니 현 릴리스 제공 여부는 확인 필요. 구 앱
+  `W0052`·`F0961`·`W0080`·`F2334`는 위 앱들로 대체되어 단계적으로
+  deprecated 예정이다.
+- **함정 — booklet에 실적이 안 보이는 경우**: `F7479`·`F8698`의 지표는
+  재무제표버전(FSV) `YPS2`의 semantic tag(예: 실제원가는 `ACT_COST`)로
+  G/L 계정을 묶어 계산한다. `F9661`에는 보이는데 booklet에 없으면 대개
+  그 계정이 `YPS2`에 매핑되지 않은 것이다. 자체 CoA를 쓰면 `YPS2`를 복사해
+  자체 FSV를 만들고, 변경 뒤에는 *Replicate Runtime Hierarchy*를 반드시
+  실행한다. 대차대조표 계정에 `ACT_COST`를 붙이지 않는다(프로젝트 재고 관련 제외).
+- 계획원가·계획수익 분류는 semantic tag가 아니라 원가요소 범주
+  (수익은 `11`/`12`, 계획 범주 `PRO01`)로 갈리므로, 계획 화면과 booklet
+  숫자가 다르면 동기화 여부 다음에 이 분류 차이부터 본다. 작업패키지에
+  수기로 넣은 경비 계획수익은 재무 계획으로 넘어가지 않고 계획원가와
+  같게 잡힌다 (SAP Community, Project Financial Reports in Margin
+  Analysis, ba-p/14542842).
+
 ## 3. 답변 템플릿
 
 - ECC: 기존 T-code·IMG 경로, 전환 시 호환성 영향
