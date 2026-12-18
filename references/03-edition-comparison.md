@@ -105,6 +105,41 @@
   같게 잡힌다 (SAP Community, Project Financial Reports in Margin
   Analysis, ba-p/14542842).
 
+### 확장 기술 — 유효성·대체, User-Exit, SMOD/CMOD, BAdI, BTE
+
+"전표 값이 왜 이렇게 들어갔나"를 설명하려면 활성 확장 목록부터 본다.
+검토 순서는 설정(유효성·대체) → BTE·BAdI → Customer Exit → Form User-Exit → 수정.
+
+| 기술 | 관리 | 특징 |
+|---|---|---|
+| 유효성 점검·대체 | `GGB0`/`GGB1`, 활성화 `OB28`/`OBBH`, Exit 폼 `ZGGBR000`/`ZGGBS000` | 설정 중심. 호출점 1 헤더·2 라인·3 전체 전표. **CMOD와 무관** |
+| Form User-Exit | SAP 프로그램 안 빈 FORM (예: SD `RV61AFZB`) | 수정 키 필요 |
+| Customer Exit | `SMOD`(SAP 정의 카탈로그·조회) / `CMOD`(고객 프로젝트·활성화) | 고객 인클루드 `ZX…`에 코드, 수정 키 불필요 |
+| BAdI | `SE18`/`SE19`, Enhancement Spot | 객체지향·다중 구현. 예: `AC_DOCUMENT` |
+| BTE | `FIBF` (P/S·Process 모듈) | FI 전용 이벤트. 예: `00001030`, `00001120` (확인 필요) |
+
+**SMOD / CMOD 요점**
+- Enhancement 하나에 컴포넌트 4종: 함수 Exit(`CALL CUSTOMER-FUNCTION 'nnn'` →
+  `EXIT_<프로그램>_<nnn>` 안의 `INCLUDE ZX…`), 화면 Exit(`CALL CUSTOMER-SUBSCREEN`),
+  메뉴 Exit(`+` 기능코드), 테이블 Exit(`CI_…` 인클루드).
+- 프로젝트가 비활성이면 `CALL CUSTOMER-FUNCTION`은 건너뛴다. 비활성화는 코드를 지우지
+  않고 호출만 멈추므로 장애 시 차단 스위치로 쓴다.
+- 하나의 Enhancement는 한 프로젝트에만 할당된다. 할당이 안 되면 `MODACT`에서 기존 프로젝트를 찾는다.
+- 활성 Exit 조회: `MODATTR`(프로젝트·활성 상태) → `MODACT`(프로젝트↔Enhancement) →
+  `MODSAP`(Enhancement·컴포넌트).
+- FI·CO에서 자주 보는 Enhancement (번호·내용 확인 필요): `FEB00001` EBS 반제·배정,
+  `F050S001`~ FI IDoc, `RFKORIEX` 통지서, `COPA0001` CO-PA, `AFAR0004` 고객 감가상각.
+- 함정: 운송에 프로젝트 활성 상태가 빠져 개발에선 되고 운영에선 안 된다.
+  S/4 전환 뒤 해당 프로그램이 Fiori 앱·새 API로 대체돼 Exit를 타지 않는 경우가 있다
+  (Simplification Item·ATC로 점검, 확인 필요).
+
+**에디션**
+- ECC: 위 다섯 가지 모두 사용.
+- PCE: 모두 사용 가능하지만 Clean Core상 공개 BAdI 우선. 전환 시
+  "활성 CMOD·BTE 목록 → 업무 필요성 → 표준·공개 BAdI 대체 가능 여부"를 정리한다.
+- Public: User-Exit·SMOD/CMOD·BTE 불가. 유효성·대체는 *Manage Substitution and
+  Validation Rules* 앱, 코드 확장은 공개 BAdI(Custom Logic) 또는 Developer Extensibility.
+
 ## 3. 답변 템플릿
 
 - ECC: 기존 T-code·IMG 경로, 전환 시 호환성 영향
