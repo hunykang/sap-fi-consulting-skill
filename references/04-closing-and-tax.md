@@ -142,6 +142,25 @@ Reporting 또는 원천세 리포트**로 역할이 갈린다.
   원천세 리포트로 대사한다. 근로소득은 HR(급여) 신고 범위인지 먼저 구분한다.
 - **신고 대사 순서**: 신고서 ↔ 원천세예수금 잔액 차이는 수기 예수금 전표 →
   지급 취소 후 미반영 → 귀속월 오류 순으로 본다.
+- **실행 앱·활성화**: 기간 신고는 *Run Statutory Reports*(`F1515`), 건별
+  전자문서는 *Manage Electronic Documents*(`F4306`)에서 본다. 구 릴리스와
+  ECC에서는 eDocument Cockpit(`EDOC_COCKPIT`)이 진입점인 경우가 있어
+  릴리스·국가별로 확인한다 (SAP Community, France Electronic Reporting
+  via Approved Platform, ba-p/14508491). DRC 스콥 아이템 `5XU`(국가에 따라
+  `78L`)는 기본 활성화가 아니고 추가 라이선스가 필요할 수 있으니, 신고
+  카테고리 배정 오류를 설정 오류로만 보지 말고 스콥 활성화부터 확인한다
+  (SAP Note 3122430). *Manage Tax Items for Legal Reporting*(`F3172`)도
+  라이선스 기능이라 `5XU` 활성화와 국가별 기능 활성화(설정 활동 `105518`)가
+  선행돼야 *Run Statutory Reports* 안에 나타난다 (SAP KBA 3704701).
+- **ECC eDocument 전환 함정**: ECC에서 eDocument 프레임워크를 쓰던 시스템은
+  S/4HANA 전환 때 자동 이관으로 끝나지 않는다. AIF가 S/4HANA 표준이 되면서
+  일부 테이블·확장 구현이 대체되고, 개발 시스템 수작업(운송)과 eDocument
+  메시지 데이터가 있는 클라이언트별 마이그레이션 프로그램 실행이 필요하다
+  (SAP Note 2523749, Simplification List eDocument Framework Migration 항목).
+  전환 일정에 이 수작업을 넣지 않으면 전자세금계산서 제출이 전환 직후 막힌다.
+  한국 시나리오 적용 범위는 릴리스 기준으로 확인 필요.
+
+참고자료: [4권 9-01 세무신고](https://wikidocs.net/499898)
 
 ## 3. 출력 방식
 
