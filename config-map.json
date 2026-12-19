@@ -2,7 +2,7 @@
   "source": {
     "name": "SAP Config Compare",
     "url": "https://hunykang.github.io/sap-config-compare/",
-    "checked": "2026-12-18",
+    "checked": "2026-12-19",
     "note": "Public Cloud 경로 일부는 원 사이트에서 확인 중으로 표시될 수 있음"
   },
   "entries": [
@@ -192,7 +192,19 @@
         "Extended Withholding Tax",
         "WITH_ITEM",
         "지급명세서",
-        "원천징수이행상황신고서"
+        "원천징수이행상황신고서",
+        "F1515",
+        "Run Statutory Reports",
+        "F4306",
+        "Manage Electronic Documents",
+        "EDOC_COCKPIT",
+        "5XU",
+        "78L",
+        "F3172",
+        "Manage Tax Items",
+        "2523749",
+        "3122430",
+        "eDocument 전환"
       ],
       "topic": "한국 세무·로컬라이제이션",
       "reference": "references/04-closing-and-tax.md",
