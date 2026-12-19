@@ -17,6 +17,7 @@ source of truth; this file only routes you to it.
    - `references/03-edition-comparison.md` — ECC vs PCE vs Public Cloud(CBC)
    - `references/04-closing-and-tax.md` — 결산, 외화평가, 부가세, DRC, K-IFRS
    - `references/05-troubleshooting-patterns.md` — 오류·불일치·IDoc·지급 실패
+   - `references/06-wikidocs-index.md` — 참고자료용 Wikidocs 절 색인(절 딥링크)
 3. For keyword lookup, run `python scripts/query_config_map.py --query <키워드>`
    or read `config-map.json` directly.
 
