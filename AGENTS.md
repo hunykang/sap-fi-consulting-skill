@@ -18,6 +18,7 @@ source of truth; this file only routes you to it.
    - `references/04-closing-and-tax.md` — 결산, 외화평가, 부가세, DRC, K-IFRS
    - `references/05-troubleshooting-patterns.md` — 오류·불일치·IDoc·지급 실패
    - `references/06-wikidocs-index.md` — 참고자료용 Wikidocs 절 색인(절 딥링크)
+   - `references/07-zcbo-spec-patterns.md` — CBO 개발 판단, 인터페이스 spec 설계, PG 정산 패턴
 3. For keyword lookup, run `python scripts/query_config_map.py --query <키워드>`
    or read `config-map.json` directly.
 
