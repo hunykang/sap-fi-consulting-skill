@@ -2,7 +2,7 @@
   "source": {
     "name": "SAP Config Compare",
     "url": "https://hunykang.github.io/sap-config-compare/",
-    "checked": "2026-12-19",
+    "checked": "2026-12-20",
     "note": "Public Cloud 경로 일부는 원 사이트에서 확인 중으로 표시될 수 있음"
   },
   "entries": [
@@ -254,7 +254,17 @@
         "F9661",
         "YPS2",
         "semantic tag",
-        "Sync with Finance"
+        "Sync with Finance",
+        "Receivables and Payables Clearing Agent",
+        "반제 에이전트",
+        "Clearing Agent",
+        "Accounting Accruals Agent",
+        "발생 에이전트",
+        "J58",
+        "감가상각 프로파일",
+        "depreciation profile",
+        "configurable depreciation",
+        "2608.2"
       ],
       "topic": "에디션 비교",
       "reference": "references/03-edition-comparison.md",
