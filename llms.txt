@@ -1,0 +1,30 @@
+# SAP FI & Cross-Module Consulting Skill
+
+> SAP FI와 MM/SD/CO/PP/AA/TR/FSCM/Tax(DRC) 통합 컨설팅·진단·트러블슈팅을 위한 AI 에이전트 스킬입니다. 설정값을 대신 결정하는 도구가 아니라, 회계적 영향 → 분개 → 계정결정 → 에디션(ECC/PCE/Public Cloud) 차이 → 검증 절차를 일관되게 안내합니다. Claude Code·ChatGPT·Codex·Cursor 등 마크다운을 읽는 에이전트에서 쓸 수 있습니다.
+
+## 핵심 파일
+
+- [SKILL.md](https://github.com/hunykang/sap-fi-consulting-skill/blob/main/SKILL.md): 스킬 본체 — 역할·원칙·답변 형식·라우팅
+- [AGENTS.md](https://github.com/hunykang/sap-fi-consulting-skill/blob/main/AGENTS.md): 범용 진입점 (Codex·Cursor 등 에이전트용)
+- [README.md](https://github.com/hunykang/sap-fi-consulting-skill/blob/main/README.md): 설치·사용 예시·자주 묻는 질문
+- [config-map.json](https://github.com/hunykang/sap-fi-consulting-skill/blob/main/config-map.json): 키워드 → 레퍼런스/Config Compare 인덱스
+
+## references
+
+- [01-fi-core-architecture.md](https://github.com/hunykang/sap-fi-consulting-skill/blob/main/references/01-fi-core-architecture.md): 전표, ACDOCA, Special G/L, 반제, F110, 발생엔진
+- [02-cross-module-integration.md](https://github.com/hunykang/sap-fi-consulting-skill/blob/main/references/02-cross-module-integration.md): MM/SD/CO/PP/AA/TR ↔ FI 통합 (OBYC, VKOA, GR/IR, 정산, AuC)
+- [03-edition-comparison.md](https://github.com/hunykang/sap-fi-consulting-skill/blob/main/references/03-edition-comparison.md): ECC vs PCE vs Public Cloud(CBC) 차이
+- [04-closing-and-tax.md](https://github.com/hunykang/sap-fi-consulting-skill/blob/main/references/04-closing-and-tax.md): 결산, 외화평가, 한국 세무/DRC
+- [05-troubleshooting-patterns.md](https://github.com/hunykang/sap-fi-consulting-skill/blob/main/references/05-troubleshooting-patterns.md): 빈출 오류 플레이북
+- [06-wikidocs-index.md](https://github.com/hunykang/sap-fi-consulting-skill/blob/main/references/06-wikidocs-index.md): 참고자료용 위키독스 절 색인 (절 딥링크)
+- [07-zcbo-spec-patterns.md](https://github.com/hunykang/sap-fi-consulting-skill/blob/main/references/07-zcbo-spec-patterns.md): CBO 개발 판단, 인터페이스 spec 설계, PG 정산 패턴
+
+## 우리책 · 관련 자산
+
+- [S/4HANA FI Configuring Guide — why?](https://wikidocs.net/book/21587): 설정값 뒤의 '왜?'를 따라가는 FI 컨피그 해설 (1권)
+- [S/4HANA FI Usermenu Guide — why?](https://wikidocs.net/book/21803): 매일 여는 화면(T-code·앱) 뒤의 '왜?'를 따라가는 유저메뉴 해설 (2권)
+- [SAP FI Project 일지 - 트러블슈팅 가이드](https://wikidocs.net/book/22102): 현장에서 발생한 일과 해결 과정을 일지로 엮은 트러블슈팅 기록 (3권)
+- [S/4HANA FI Process Guide — why?](https://wikidocs.net/book/22335): 프로세스 뒤의 '왜?'를 따라가는 FI 프로세스 해설 (4권)
+- [SAP FI 컨설턴트 테크트리 가이드](https://wikidocs.net/book/21667): FI 컨설턴트로 들어가는 길과 커리어 테크트리 (테크트리)
+- [SAP Configuring 비교 가이드](https://hunykang.github.io/sap-config-compare/): ECC · S/4HANA PCE · Public Cloud 컨피그 항목 비교
+- [삽질초보 블로그](https://hksap.tistory.com/): SAP FI 현장 트러블슈팅과 설정 기록
