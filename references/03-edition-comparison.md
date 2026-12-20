@@ -24,6 +24,13 @@
 - **PCE**: `ACDOCA` 통합 자산원장, 보험가치는 전용 감가상각영역으로 관리.
 - **Public**: *Post Asset Transfer* 등 Fiori 앱으로 전액/부분·회사코드 간 이체.
   감가상각영역과 BAdI 제약 준수.
+- **Public 2608 감가상각 프로파일(configurable depreciation profiles)**:
+  표준 감가상각키에 없는 계산 규칙을 직접 정의해 지역 법정 요건 등
+  표준 방법으로 안 맞는 상각을 수기 워크어라운드 없이 처리하는 방향이다.
+  기존 감가상각키와의 관계, 활성화 범위·일반 제공 시점은 테넌트 릴리스
+  기준으로 확인 필요 (SAP Community, Finance in SAP Cloud ERP 2608,
+  ba-p/14476320). ECC/PCE의 감가상각키·계산 방법 설정과 같은 것으로
+  단정하지 않는다.
 - ECC는 상각 실적이 `ANEP` 중심, S/4HANA는 `ACDOCA` 반영.
 
 ### 재고평가 · 자재원장
@@ -74,6 +81,26 @@
   뒤지는 대신 고칠 곳부터 보는 용도이며, 지급 실행·승인 자체를
   대신하지는 않는다. ECC/PCE의 `F110` 로그 분석과 혼동하지 않는다
   (SAP Community, SAP UX Q3/2026 Update Part 2).
+- **Receivables and Payables Clearing Agent(Public 2608.2 예정)**:
+  AR/AP 미결항목을 분석해 참조 필드 등으로 송장과 지급을 짝짓는
+  **균형 잡힌 반제 제안**을 만들고, 매칭 근거를 설명한다. 담당자가
+  Fiori 앱에서 검토·검증·승인한 뒤 반제 전표로 전기되는 구조라,
+  자동반제(`F.13` 계열 규칙 실행)와 달리 제안·승인이 중심이다.
+  2608 본 릴리스가 아니라 2608.2 예정으로 소개됐으니 테넌트
+  서브릴리스와 자격을 먼저 확인한다 (SAP Community, Finance in
+  SAP Cloud ERP 2608 ba-p/14476320; What's New in SAP Business AI
+  ba-p/14434537).
+- **Accounting Accruals Agent(Public, Restricted Availability)**:
+  Joule에서 회사 회계정책 핸드북(PDF, 비용 범주 최대 5개 권장)을
+  읽어 월말 수기 발생(미지급비용 등) 제안을 만든다. 제안마다 적용한
+  정책 규칙과 금액 계산 근거를 제시하고, 이미 전기된 발생이 있는지
+  확인해 중복을 막으며, 담당자가 수락·조정·거절한 뒤 전기한다.
+  준비 단계로 스콥 아이템 `J58` 활성화가 안내됐고, 자격은 SAP 담당
+  확인이 필요하다. 발생엔진(Accrual Engine, `ACEPOSTINGRUN`의
+  규칙 기반 정기 전기)과는 다른 물건이다 — 에이전트는 정책 문서를
+  해석해 제안을 만드는 쪽이고, 발생엔진은 등록된 발생 객체를
+  규칙대로 전기하는 쪽이다 (SAP Community, Automating Month-End
+  Accruals ba-p/14476174; SAP Help Portal ACCOUNTING_ACCRUALS_AGENT).
 
 ### 프로젝트 재무 보고서 · Margin Analysis (Public)
 
