@@ -4,6 +4,49 @@ SAP FI와 MM/SD/CO/PP/AA/TR/FSCM/Tax(DRC) 통합 컨설팅·진단·트러블슈
 AI 에이전트 스킬입니다. 설정값을 대신 결정하는 도구가 아니라, **회계적 영향 →
 분개 → 계정결정 → 에디션 차이 → 검증 절차**를 일관되게 안내합니다.
 
+## 자주 묻는 질문
+
+### 전표 차대변이 안 맞으면 어떻게 하나요?
+
+SAP는 차대변이 맞지 않는 전표를 전기하지 않습니다. 시뮬레이션에서 차이 금액을
+먼저 확인하고, 세금 라인·환율 차이·자동계정결정으로 생기는 라인이 빠졌는지,
+문서분할(전표분할) 특성값이 비어 분할이 막히는지 순서대로 점검합니다.
+자세한 진단 순서는 [references/01-fi-core-architecture.md](references/01-fi-core-architecture.md)와
+[references/05-troubleshooting-patterns.md](references/05-troubleshooting-patterns.md),
+설정 배경은 [Configuring 02-21. 전표분할 설정](https://wikidocs.net/449006)을 참고하세요.
+
+### 미결항목 반제가 안 되면 무엇을 확인하나요?
+
+반제 대상이 미결항목 관리 계정인지, 반제일과 전기일이 열린 기간 안에 있는지,
+금액·통화·거래처가 원 미결항목과 맞는지부터 확인합니다. 자동반제(`F.13`)가
+실패하면 매칭 키 불일치·부분정산·수기 취소 전표가 섞였는지 분리해서 봅니다.
+절차는 [references/01-fi-core-architecture.md](references/01-fi-core-architecture.md)의 반제 절과
+[Process Guide 03-07. 입금·반제](https://wikidocs.net/499861)를 참고하세요.
+
+### 외화평가는 어떤 순서로 실행하나요?
+
+평가 기준일의 환율(OB08)이 입력됐는지 확인한 뒤 외화평가(`FAGL_FCV`)를
+테스트 실행으로 돌려 평가손익 분개를 검토하고, 본 실행 후에는 역분개 여부와
+재실행 시 중복 전기를 점검합니다. 결산 순서 안에서의 위치는
+[references/04-closing-and-tax.md](references/04-closing-and-tax.md),
+설정 배경은 [Configuring 09-02. 외화평가](https://wikidocs.net/449078)를 참고하세요.
+
+### 감가상각이 실행되지 않거나 금액이 다르면요?
+
+자산 마스터의 자본화일·감가상각키·내용연수와 감가상각영역 설정을 먼저 보고,
+`AFAB`를 테스트 실행해 차액 전기 결과를 확인합니다. AuC에서 본자산으로
+대체가 늦어지면 감가상각 개시가 밀려 손익이 왜곡될 수 있습니다.
+점검 항목은 [references/02-cross-module-integration.md](references/02-cross-module-integration.md)의 AA 절과
+[Process Guide 07-04. 감가상각](https://wikidocs.net/499888)을 참고하세요.
+
+### 전자세금계산서 발행이 막히면 어디를 보나요?
+
+세금코드·세금계정·신고기간·증빙일이 맞는지, 사업장 전자세금계산서 정보와
+거래처 사업자 정보가 등록됐는지 확인합니다. 승인된 문서는 취소가 안 되므로
+수정세금계산서나 신용메모로 처리하는 것이 원칙입니다. 한국 로컬라이제이션
+체크포인트는 [references/04-closing-and-tax.md](references/04-closing-and-tax.md),
+업무 흐름은 [Process Guide 03-03. 대금청구·세금계산서](https://wikidocs.net/499857)를 참고하세요.
+
 ## 구조
 
 ```text
