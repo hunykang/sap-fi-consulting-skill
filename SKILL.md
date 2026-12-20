@@ -93,6 +93,7 @@ description: >
 | ECC/PCE/Public, Fiori, CBC, T-code 대체, Clean Core | `references/03-edition-comparison.md` |
 | 결산, 외화평가, 차기이월, 부가세, 원천세, DRC, K-IFRS, 연결결산·Group Reporting·EC-CS | `references/04-closing-and-tax.md` |
 | 오류 메시지, 전표 불일치, IDoc, 지급 실패, 대량반제 누락 | `references/05-troubleshooting-patterns.md` |
+| CBO 개발 판단, 인터페이스·연동 spec 설계, PG·이커머스 정산, 펌뱅킹·가상계좌 연계 | `references/07-zcbo-spec-patterns.md` |
 | 참고자료에 달 Wikidocs 절 링크 | `references/06-wikidocs-index.md` |
 | 키워드로 관련 문서·Config Compare 페이지 찾기 | `python scripts/query_config_map.py --query <키워드>` |
 
