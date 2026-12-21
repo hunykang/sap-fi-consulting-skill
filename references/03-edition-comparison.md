@@ -101,6 +101,17 @@
   해석해 제안을 만드는 쪽이고, 발생엔진은 등록된 발생 객체를
   규칙대로 전기하는 쪽이다 (SAP Community, Automating Month-End
   Accruals ba-p/14476174; SAP Help Portal ACCOUNTING_ACCRUALS_AGENT).
+- **Financial Close Assistant(Public 2608.03)**: 결산 담당자가
+  반제·대사·전표·분석 에이전트 팀을 정해진 경계 안에서 지휘하는
+  오케스트레이션 계층이다. 채권 반제, 내부거래 대사, KPI 분석
+  같은 결산 활동을 에이전트들이 나눠 실행하고, 담당자는 경계와
+  승인 지점을 정한다. 개별 에이전트(반제·전표·발생)와 달리
+  이쪽은 결산 전체 흐름을 묶는 역할이므로, AFC 결산 작업
+  스케줄링·모니터링과 역할이 겹치는지 테넌트 기준으로 확인한다
+  (확인 필요). 2608 본 릴리스가 아니라 2608.03으로 소개됐으니
+  서브릴리스와 자격을 먼저 확인한다 (SAP Community, What's new
+  in Artificial Intelligence in SAP S/4HANA Cloud 2608
+  ba-p/14441478).
 
 ### 프로젝트 재무 보고서 · Margin Analysis (Public)
 
