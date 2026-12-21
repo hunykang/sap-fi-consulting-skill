@@ -2,7 +2,7 @@
   "source": {
     "name": "SAP Config Compare",
     "url": "https://hunykang.github.io/sap-config-compare/",
-    "checked": "2026-12-20",
+    "checked": "2026-12-21",
     "note": "Public Cloud 경로 일부는 원 사이트에서 확인 중으로 표시될 수 있음"
   },
   "entries": [
@@ -264,7 +264,10 @@
         "감가상각 프로파일",
         "depreciation profile",
         "configurable depreciation",
-        "2608.2"
+        "2608.2",
+        "Financial Close Assistant",
+        "결산 어시스턴트",
+        "2608.03"
       ],
       "topic": "에디션 비교",
       "reference": "references/03-edition-comparison.md",
@@ -320,6 +323,35 @@
       "topic": "확장 기술 비교 (유효성·대체, SMOD/CMOD, BAdI, BTE)와 에디션별 대체",
       "reference": "references/03-edition-comparison.md",
       "url": "https://hunykang.github.io/sap-config-compare/"
+    },
+    {
+      "id": "zcbo",
+      "terms": [
+        "ZCBO",
+        "CBO",
+        "FRICE",
+        "PG 정산",
+        "이커머스 정산",
+        "분개엔진",
+        "분개허브",
+        "펌뱅킹",
+        "가상계좌",
+        "ZBDC",
+        "BDC",
+        "SHDB",
+        "SQVI",
+        "SAP Query",
+        "side-by-side",
+        "on-stack",
+        "spec 설계",
+        "바이브코딩",
+        "마이그레이션 병렬",
+        "리스 연계",
+        "연결 연계"
+      ],
+      "topic": "ZCBO·인터페이스 spec 설계 패턴",
+      "reference": "references/07-zcbo-spec-patterns.md",
+      "url": "https://hunykang.github.io/sap-config-compare/integrations.html"
     }
   ]
 }
