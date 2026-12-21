@@ -12,7 +12,7 @@ ChatGPT Plus/Team 등에서 GPT를 만들 수 있는 경우:
 2. 이름: `SAP FI 컨설팅` / 설명: `SAP FI·타모듈 통합 컨설팅, 에디션 비교, 결산·한국 세무 진단`
 3. **지침(Instructions)** 칸에 아래 블록을 그대로 붙여넣습니다.
 4. **지식(Knowledge)** 에 이 저장소의 파일을 업로드합니다:
-   `SKILL.md`, `references/01~06*.md`, `config-map.json`
+   `SKILL.md`, `references/01~07*.md`, `config-map.json`
    (파일이 많으면 `references/` 5개만 올려도 됩니다.)
 5. 저장 후 질문에 에디션(ECC/PCE/Public)·릴리스·오류 원문을 같이 주세요.
 
