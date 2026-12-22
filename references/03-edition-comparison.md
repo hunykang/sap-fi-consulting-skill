@@ -112,6 +112,25 @@
   서브릴리스와 자격을 먼저 확인한다 (SAP Community, What's new
   in Artificial Intelligence in SAP S/4HANA Cloud 2608
   ba-p/14441478).
+- **Payment Inquiry Handling Agent(Public)**: AP 지급 문의를 Joule
+  대화로 받는 에이전트다. 자연어로 묻거나 파일을 올려 송장을
+  특정하면 실시간 재무 데이터를 조회해 지급 가능 여부와 지급
+  방법을 제안하고 문의부터 해결까지 안내한다. Accounts Payable
+  Assistant 아래 에이전트 중 하나로, 지급 실행·승인 자체는
+  담당자 경계로 남겨야 한다 — 에이전트가 어디까지 실행하는지는
+  테넌트·자격 기준으로 확인 필요 (SAP Community, Finance in SAP
+  Cloud ERP 2608 ba-p/14476320; SAP News, AI Release Highlights
+  Q3 2026).
+- **Analytical Business Insights Agent(Public 2608.2·PCE 2025)**:
+  재무 KPI를 변동률 순으로 계산하고 KPI 정의·산식·업무 해석까지
+  드릴다운해, 계정 성격별 분해와 기여도 분석으로 변동 원인을
+  짚은 뒤 경영 보고용 요약 리포트를 만든다. Financial Closing
+  Assistant 아래 분석 에이전트로, 전표·반제 제안 에이전트와 달리
+  데이터를 바꾸지 않고 읽고 설명하는 쪽이라 도입 경계는 조회
+  권한 범위가 중심이다. PCE 쪽은 Early Adopter Care 안내가 있어
+  정식 가용 여부는 테넌트 기준으로 확인 필요 (SAP Community,
+  SAP Cloud ERP Private 2025 FPS2 Release Highlights
+  ba-p/14503752; SAP News, AI Release Highlights Q3 2026).
 
 ### 프로젝트 재무 보고서 · Margin Analysis (Public)
 
