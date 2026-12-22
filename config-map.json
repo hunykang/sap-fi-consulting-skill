@@ -2,7 +2,7 @@
   "source": {
     "name": "SAP Config Compare",
     "url": "https://hunykang.github.io/sap-config-compare/",
-    "checked": "2026-12-21",
+    "checked": "2026-12-22",
     "note": "Public Cloud 경로 일부는 원 사이트에서 확인 중으로 표시될 수 있음"
   },
   "entries": [
@@ -267,7 +267,13 @@
         "2608.2",
         "Financial Close Assistant",
         "결산 어시스턴트",
-        "2608.03"
+        "2608.03",
+        "Payment Inquiry Handling Agent",
+        "지급 문의 에이전트",
+        "Accounts Payable Assistant",
+        "Analytical Business Insights Agent",
+        "KPI 분석 에이전트",
+        "경영 보고 요약"
       ],
       "topic": "에디션 비교",
       "reference": "references/03-edition-comparison.md",
