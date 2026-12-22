@@ -352,6 +352,23 @@
       "topic": "ZCBO·인터페이스 spec 설계 패턴",
       "reference": "references/07-zcbo-spec-patterns.md",
       "url": "https://hunykang.github.io/sap-config-compare/integrations.html"
+    },
+    {
+      "id": "master-data-governance",
+      "terms": [
+        "MDM",
+        "MDG",
+        "Master Data Governance",
+        "기준정보",
+        "기준정보관리",
+        "마스터데이터",
+        "Reltio",
+        "중복 거래처",
+        "데이터 오너"
+      ],
+      "topic": "기준정보관리(MDM) 솔루션 비교와 솔루션 없이 설계하는 방법",
+      "reference": "references/03-edition-comparison.md",
+      "url": "https://hunykang.github.io/sap-config-compare/"
     }
   ]
 }

@@ -276,6 +276,42 @@ advisory notes side by side (ba-p/14490251) — SAP 자문 노트
 우리 책: [4권 06-08 재무제표](https://wikidocs.net/499884),
 [1권 02-20 재무제표버전 정의](https://wikidocs.net/449005).
 
+### 기준정보관리(MDM) — MDG, Reltio, 솔루션 없이 설계
+
+마스터 등록은 전표를 만들지 않지만 이후 전표의 계정·귀속을 정한다(BP 조정계정,
+자재 평가클래스, 관계회사). 중복 거래처는 채권·채무 분산과 이중 지급으로, 계좌 무단
+변경은 지급 사기로 이어지므로 거래처·계좌부터 통제한다.
+
+**솔루션 (2026-12 확인)**
+
+| 솔루션 | 범위 | 유의점 |
+|---|---|---|
+| MDG on S/4HANA (온프레미스/PCE) | 고객·공급업체·제품·재무·설비·리테일, 고객 정의 객체 | 허브(별도 시스템) 또는 공동 배치. 라이선스 확인 필요 |
+| Public Edition용 MDG | BP·제품의 통합(중복 정리)·대량처리·품질관리 | 이 세 기능은 추가 라이선스. 재무 마스터·중앙 승인 지원은 교육자료에 언급이 없어 확인 필요 |
+| SAP Reltio | SAP·비SAP 데이터 통합 | 2026-05 인수 완료. Business Data Cloud에 통합 예정, 단독 제품도 당분간 유지 |
+| MDG cloud edition (BTP) | BP 핵심 속성 | **단종 공지**. 기존 구독은 계약 종료까지, 갱신 불가. 신규 제안에서 제외 |
+
+- NetWeaver MDM은 구세대 제품이라 신규 도입 대상이 아니다(유지보수 종료 시점 확인 필요).
+
+**솔루션 없이 설계** (SAP 1~2대면 먼저 검토)
+- 흐름: 신청 → 중복 점검(사업자번호·계좌·명칭) → 주관부서 승인 → 단일 창구 등록 →
+  주변 시스템 배포·수신 확인 → 정기 점검(중복·미사용·필수값 누락).
+- 먼저 정할 것: 마스터별 원천 시스템 한 곳, 필드 단위 데이터 오너(조정계정·지급조건·계좌는
+  FI), 의미를 넣지 않은 코드, 승인 방식(그룹웨어·워크플로·CBO), 품질 지표.
+- 직무 분리: 신청·승인·등록을 나누고, 계좌 변경자와 지급 실행자는 반드시 분리한다.
+  ECC·PCE는 민감 필드 이중 승인으로 확인 전 지급을 막고, `CDHDR`/`CDPOS`로 변경을 점검한다.
+- MDG를 검토할 신호: SAP가 여러 대, 비SAP 배포 대상이 많음, 법인별 코드가 다름,
+  승인 단계·이력 요건이 복잡함.
+- 함정: 코드 표준·오너 없이 솔루션부터 도입, 중복 정리 없이 이관, 긴급 등록의 사후 승인
+  누락, 배포 실패 방치(인터페이스 전표 오류로 나타남).
+
+근거: [MDG cloud edition FAQ](https://pages.community.sap.com/topics/master-data-governance/faq),
+[Reltio 인수 완료](https://news.sap.com/2026/05/sap-completes-acquisition-of-reltio/),
+[MDG 배치 방식](https://learning.sap.com/courses/introducing-sap-master-data-governance/describing-deployment-options-and-landscapes),
+[Public Edition용 MDG](https://learning.sap.com/courses/introducing-sap-master-data-governance/introducing-sap-s-4hana-cloud-public-edition-for-master-data-governance).
+절 링크: Process Guide 01-02. 마스터 관리 <https://wikidocs.net/499842>,
+Configuring 03-03. CVI 통합 설정 <https://wikidocs.net/449015>
+
 ## 3. 답변 템플릿
 
 - ECC: 기존 T-code·IMG 경로, 전환 시 호환성 영향
