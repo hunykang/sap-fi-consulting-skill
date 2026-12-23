@@ -382,6 +382,29 @@
       "topic": "기준정보관리(MDM) 솔루션 비교와 솔루션 없이 설계하는 방법",
       "reference": "references/03-edition-comparison.md",
       "url": "https://hunykang.github.io/sap-config-compare/"
+    },
+    {
+      "id": "ai-driven-native",
+      "terms": [
+        "AI-Driven",
+        "AI-Native",
+        "AI Driven",
+        "AI Native",
+        "Joule",
+        "에이전트",
+        "승인 경계",
+        "Human-in-the-loop",
+        "Journal Entry Agent",
+        "Clearing Agent",
+        "Accruals Agent",
+        "Financial Close Assistant",
+        "Cash Management Agent",
+        "AI Assistant",
+        "에이전트 도입"
+      ],
+      "topic": "AI-Driven·AI-Native FI, 승인 경계와 에이전트 도입 판단",
+      "reference": "references/08-ai-driven-native.md",
+      "url": "https://hunykang.github.io/sap-config-compare/"
     }
   ]
 }
