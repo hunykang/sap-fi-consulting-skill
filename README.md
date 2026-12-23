@@ -3,6 +3,10 @@
 SAP FI와 MM/SD/CO/PP/AA/TR/FSCM/Tax(DRC) 통합 컨설팅·진단·트러블슈팅을 위한
 AI 에이전트 스킬입니다. 설정값을 대신 결정하는 도구가 아니라, **회계적 영향 →
 분개 → 계정결정 → 에디션 차이 → 검증 절차**를 일관되게 안내합니다.
+방향은 **AI-Driven·AI-Native**입니다. 기존 구축·운영을 AI로 바꾸는 갈래와
+에이전트 전제로 설계된 업무를 구분하고, 업무마다 AI가 맡을 단계(조회·설명·제안)와
+담당자가 승인할 단계(전기·지급·신고)를 함께 제시합니다. 판단 기준은
+[references/08-ai-driven-native.md](references/08-ai-driven-native.md)에 있습니다.
 
 ## 자주 묻는 질문
 
@@ -58,7 +62,10 @@ sap-fi-consulting-skill/
 │   ├── 02-cross-module-integration.md # MM/SD/CO/PP/AA/TR ↔ FI
 │   ├── 03-edition-comparison.md     # ECC vs PCE vs Public Cloud(CBC)
 │   ├── 04-closing-and-tax.md        # 결산, 한국 세무/DRC
-│   └── 05-troubleshooting-patterns.md # 빈출 오류 플레이북
+│   ├── 05-troubleshooting-patterns.md # 빈출 오류 플레이북
+│   ├── 06-wikidocs-index.md         # 위키독스 절 색인
+│   ├── 07-zcbo-spec-patterns.md     # CBO·인터페이스 spec 설계 패턴
+│   └── 08-ai-driven-native.md       # AI-Driven/AI-Native, 승인 경계, 에이전트 도입 판단
 ├── config-map.json                  # 키워드 → 레퍼런스/Config Compare 인덱스
 ├── scripts/
 │   ├── query_config_map.py          # 키워드 검색
