@@ -132,6 +132,23 @@
   SAP Cloud ERP Private 2025 FPS2 Release Highlights
   ba-p/14503752; SAP News, AI Release Highlights Q3 2026).
 
+- **Cash Management AI Assistant vs Cash Management Agent**: 이름이
+  비슷하지만 다른 물건이다. Assistant는 *Cash Position*·*Liquidity
+  Forecast* 등 자금관리 Fiori 앱 안에 붙은 Joule 대화 층으로, 보고 있는
+  자금 포지션·예측의 변동 원인과 이상 징후를 읽고 설명·요약만 한다 —
+  전표 전기·지급 실행·데이터 변경은 하지 않는다. 설명 품질은 과거
+  포지션 스냅샷(정기 스냅샷 설정이 전제), *Manage Alerts* 알림, 깨끗한
+  은행명세 데이터에 좌우되므로, 도입 전에 스냅샷·알림부터 점검한다.
+  Agent(PCE)는 목표를 받아 포지션 조회→예측 확인→최소잔액 임계 비교→
+  자금집중 이체 제안까지 다단계로 수행하는 쪽으로, 이체·메모기록·지급
+  제안은 자금 담당자 승인 전에는 실행되지 않는다. SAP Community 글은
+  Agent를 2026년 4분기 Beta·2027년 1분기 GA 예정, PCE 전용 로드맵으로
+  소개하고 전제로 BTP의 SAP AI Core를 적는다 — 정식 가용 릴리스와
+  자격은 테넌트 기준으로 확인 필요. Public의 반제·전표 제안 에이전트와
+  혼동하지 말고, "설명만 하는가, 제안까지 만드는가"로 경계를 가른다
+  (SAP Community, What is the Cash Management AI Assistant in S/4HANA
+  ba-p/14543663).
+
 ### 프로젝트 재무 보고서 · Margin Analysis (Public)
 
 - Public의 Margin Analysis는 Universal Journal(`ACDOCA`) 기반이라 원가·수익이
