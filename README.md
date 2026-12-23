@@ -81,6 +81,28 @@ sap-fi-consulting-skill/
 
 ## 설치
 
+### 가장 쉬운 방법 — AI에게 주소 주고 설치 부탁하기 (주니어용)
+
+명령어를 직접 치지 않아도 됩니다. Claude Code·Codex처럼 명령을 실행할 수 있는
+AI 에이전트에게 아래 프롬프트를 그대로 복사해 붙여넣으면, 에이전트가 알아서
+내려받아 설치합니다.
+
+```text
+아래 GitHub 저장소의 SAP FI 컨설팅 스킬을 설치해 줘.
+https://github.com/hunykang/sap-fi-consulting-skill
+설치 후 스킬 이름과 호출 방법을 알려 줘.
+```
+
+Claude.ai·ChatGPT 같은 웹 채팅에서는 설치까지는 안 되고, 주소를 주고 읽게 하면
+그 대화 안에서만 규칙이 적용됩니다.
+
+```text
+아래 저장소의 SKILL.md를 읽고, 이 대화에서는 그 규칙대로 SAP FI 질문에 답해 줘.
+https://github.com/hunykang/sap-fi-consulting-skill
+```
+
+계속 쓰려면 아래 방법 중 하나로 한 번만 설치해 두는 편이 편합니다.
+
 ### Claude Code (개인 전역)
 
 ```bash
