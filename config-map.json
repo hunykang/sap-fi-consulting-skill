@@ -2,7 +2,7 @@
   "source": {
     "name": "SAP Config Compare",
     "url": "https://hunykang.github.io/sap-config-compare/",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "note": "Public Cloud 경로 일부는 원 사이트에서 확인 중으로 표시될 수 있음"
   },
   "entries": [
@@ -273,7 +273,14 @@
         "Accounts Payable Assistant",
         "Analytical Business Insights Agent",
         "KPI 분석 에이전트",
-        "경영 보고 요약"
+        "경영 보고 요약",
+        "Cash Management AI Assistant",
+        "Cash Management Agent",
+        "자금관리 AI",
+        "Cash Position",
+        "Liquidity Forecast",
+        "자금 포지션",
+        "자금집중"
       ],
       "topic": "에디션 비교",
       "reference": "references/03-edition-comparison.md",
