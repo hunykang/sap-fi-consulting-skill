@@ -1,6 +1,9 @@
 # AGENTS.md — SAP FI Consulting Skill (universal entry point)
 
 This repository is an AI-agent skill for SAP FI & cross-module consulting.
+It is AI-Driven / AI-Native oriented: answers distinguish what AI can take
+over (lookup, explanation, proposals) from what stays behind a human
+approval boundary (postings, payments, filings).
 It works with any agent that can read Markdown files: Claude Code, OpenAI
 Codex, Cursor, Gemini CLI, Copilot, and others. `SKILL.md` is the single
 source of truth; this file only routes you to it.
@@ -19,6 +22,7 @@ source of truth; this file only routes you to it.
    - `references/05-troubleshooting-patterns.md` — 오류·불일치·IDoc·지급 실패
    - `references/06-wikidocs-index.md` — 참고자료용 Wikidocs 절 색인(절 딥링크)
    - `references/07-zcbo-spec-patterns.md` — CBO 개발 판단, 인터페이스 spec 설계, PG 정산 패턴
+   - `references/08-ai-driven-native.md` — AI-Driven/AI-Native 구분, 승인 경계, 에이전트 도입 판단
 3. For keyword lookup, run `python scripts/query_config_map.py --query <키워드>`
    or read `config-map.json` directly.
 
