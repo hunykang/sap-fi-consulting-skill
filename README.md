@@ -69,8 +69,8 @@ sap-fi-consulting-skill/
 ├── config-map.json                  # 키워드 → 레퍼런스/Config Compare 인덱스
 ├── scripts/
 │   ├── query_config_map.py          # 키워드 검색
-│   └── sync_references.py           # sources/ 변경 기록 (검토용)
-├── sources/                         # 본인이 작성한 요약 노트 (원문 복제 금지)
+│   └── sync_references.py           # sources/ 메모 변경 기록 (검토용)
+├── sources/                         # 직접 정리한 메모 (외부 원문 복사본 아님)
 ├── docs/
 │   ├── data-sync.md                 # 데이터 갱신 운영 원칙
 │   └── chatgpt-and-agents.md        # ChatGPT GPTs·Codex·기타 에이전트 사용법
@@ -159,7 +159,7 @@ python scripts/query_config_map.py --query F110 --json
 
 ## 업데이트 운영
 
-1. 새 지식은 `sources/`에 **본인이 요약한 노트**로 추가 (책·블로그 원문 복제 금지).
+1. 새 내용은 외부 자료를 옮겨 담지 않고, `sources/`에 **직접 정리한 메모**로 남깁니다. 책·블로그 원문은 복사하지 않고 링크와 출처만 기록합니다.
 2. GitHub Actions → *Sync source digests (manual)* 실행 → 변경 기록 PR 생성.
 3. PR에서 회계 분개·Public Cloud 가능 여부·출처를 검토하고 `references/*.md` 반영.
 4. SAP 릴리스 변경 시 `references/03-edition-comparison.md` 재검토,
