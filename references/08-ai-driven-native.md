@@ -45,7 +45,7 @@
 | 업무 | AI가 먼저 맡을 단계 | 담당자 승인 경계 |
 |---|---|---|
 | 전표 입력 | 파일/문서에서 전표 제안 생성, 계정/세금코드 후보 제시 | 제안 검토 후 전기 |
-| 반제/대사 | 미결항목 매칭 후보와 근거 제시, 차이 원인 분석 | 반제 제안 승인 후 전기 |
+| 반제/대사 | 미결항목 매칭 후보와 근거 제시, 차이 원인 분석 | 반제 제안 승인 후 전기. 단 Cash Application처럼 신뢰도 기준 이상을 자동 반제하는 기능은 기준 설정/변경 승인과 자동 반제 결과 점검이 경계다 |
 | 결산 | 결산 작업 상태 점검, 오류 목록과 원인 분석, 발생 제안 | 마감/전기 실행 승인 |
 | 지급 | 지급 오류 원인 분석, 지급 문의 답변, 지급 제안 검토 자료 | 지급 실행/은행 전송 승인 |
 | 여신 | 여신 차단 사유 조회, 거래처 신용 정보 요약 | 여신 한도 변경/차단 해제 승인 |
@@ -61,6 +61,11 @@
   전기는 담당자 승인 뒤에 한다.
 - 지급, 이체, 신고처럼 회사 밖으로 나가는 단계는 실행 승인을
   반드시 사람에게 둔다.
+- SAP AI 반제는 규칙 뒤에 붙인다. Cash Application은 과거 반제
+  이력 학습 제안과 신뢰도 기준 이상 자동 반제, Clearing Agent는
+  합계 0 조합 제안과 담당자 승인 전기다. 지원 언어에 한국어가
+  없어 국내 입금 텍스트를 전제하지 않고, 차액/잔여 판단은
+  담당자에게 남긴다(5권 5-4).
 - 규칙으로 이미 자동화되는 일(자동반제 규칙, 발생엔진 정기 전기,
   지급 프로그램)은 에이전트로 바꾸기 전에 규칙 자동화로 충분한지
   먼저 본다. 에이전트는 규칙으로 잡히지 않는 판단/해석이 있는
@@ -388,3 +393,7 @@ AI 결과는 초안과 검증까지이고, 운영 반영, 전기, 지급, 신고
 - SAP News Center, New Joule Agents and Embedded Intelligence:
   <https://news.sap.com/2025/10/sap-connect-business-ai-new-joule-agents-embedded-intelligence/>
   (재무 포함 핵심 업무 에이전트와 역할별 어시스턴트 방향)
+- SAP Community, Receivables and Payables Clearing Agent 소개:
+  <https://community.sap.com/t5/technology-blog-posts-by-sap/introducing-the-receivables-and-payables-clearing-agent/ba-p/14528712>
+- SAP Help Portal, SAP Cash Application 기능 범위:
+  <https://help.sap.com/doc/eadfb51d9a1b4d8d818c3683efdee1ef/Latest/en-US/FSD_PDF_EN.pdf>
