@@ -273,6 +273,36 @@ API로 처리한다. 두 단계 사이 실패 재처리와 대사는
 패턴을 따른다. 현장 사례는
 [3권 다이어리 11월 20일 절 — 아웃바운드 약정](https://wikidocs.net/482070#11-20)에 있다.
 
+앱 개발에서 이 구조가 나오는 이유는 퍼블릭에 SM59가 없기 때문이다.
+연결은 통신 관리(Communication Management) 네 조각으로 나눈다.
+
+| 조각 | 누가 만드나 | 담는 것 |
+|---|---|---|
+| 아웃바운드 서비스 | 개발자 (ADT) | 호출할 HTTP 서비스 정의와 경로 |
+| 통신 시나리오 | 개발자 (ADT) 또는 SAP 표준 | 서비스 묶음. SAP 표준은 SAP_COM_xxxx |
+| 통신 시스템 | 관리자 (Fiori 앱) | 상대 주소, 계정, 인증서 |
+| 통신 약정 | 관리자 (Fiori 앱) | 시나리오와 시스템을 잇는 활성화 기록 |
+
+- 코드는 주소가 아니라 시나리오 이름으로 목적지를 얻는다
+  (CL_HTTP_DESTINATION_PROVIDER의 create_by_comm_arrangement).
+  개발·테스트·운영 약정이 각자 다른 주소를 가리키므로 코드는
+  바뀌지 않고, 주소와 비밀번호는 코드에 들어가지 않는다.
+- 인앱 앱이 자기 테넌트의 전표 API를 부를 때도 같다. 아웃바운드
+  약정으로 자기 주소로 나갔다가, 인바운드 약정의 통신 사용자로
+  다시 들어와 전기한다. 나가는 문과 들어오는 문을 따로 여는
+  것이 퍼블릭 방식이다.
+- 인바운드 쪽은 시나리오마다 열리는 API가 정해져 있다. 예를 들어
+  SAP_COM_0057은 공급자 송장(Supplier Invoice) 연계 시나리오라
+  MIRO 우회 전기는 이 문으로 들어간다. 필요한 API가 어느
+  시나리오에 속하는지는 SAP Business Accelerator Hub에서
+  릴리스별로 확인한다 (확인 필요).
+- 약정이 없거나 둘 이상이면 목적지 조회에서 오류가 난다.
+  연결 테스트는 약정 화면의 Check Connection으로 하고,
+  코드 오류와 약정 오류를 나눠 본다.
+
+참고: [SAP Community — Secure Outbound Communication in ABAP Cloud](https://community.sap.com:443/t5/technology-blog-posts-by-sap/secure-outbound-communication-in-abap-cloud/ba-p/14442255),
+[SAP Community — SAP_COM_0057 공급자 송장 API 사례](https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/unleashing-the-power-of-sap-s-4hana-cloud-public-edition-2308-empowering/ba-p/13575924)
+
 ### AI-Driven MVP 프롬프트 패턴
 
 주니어컨이 개념을 익히고 MVP를 시험할 때는 프롬프트를 두 갈래로
