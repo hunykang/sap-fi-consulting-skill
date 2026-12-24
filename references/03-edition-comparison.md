@@ -149,6 +149,20 @@
   (SAP Community, What is the Cash Management AI Assistant in S/4HANA
   ba-p/14543663).
 
+- **Asset Accounting Anomaly Detection Agent · Financial Consistency
+  Analysis Agent(PCE)**: Financial Closing Assistant 아래 결산 점검
+  에이전트다. 전자는 자산 회계에서 부정확·유효하지 않은 전기 후보를
+  표시해 감사 대응을 돕고, 후자는 숨은 프로세스 불일치와 데이터
+  오류를 드러낸다. 둘 다 전표 제안 에이전트와 달리 이상·불일치를
+  찾아내는 쪽이므로, 표시된 건의 정정 전기·마스터 수정은 담당자가
+  검토·승인한 뒤 실행하는 경계로 둔다. SAP Community 글은 PCE 2025
+  FPS2 맥락에서 Early Adopter Care로 소개하고 GA는 2026년 4분기부터
+  2027년 1분기까지 단계적 확대 예정으로 적으며, 에이전트별 최소
+  릴리스는 SAP Note 3789370과 Discovery Center로 확인하라고 안내한다
+  — Public 가용 여부와 자격은 테넌트 기준으로 확인 필요
+  (SAP Community, Exploring AI in SAP Cloud ERP Private 2025 FPS2
+  ba-p/14497888; SAP, Financial Closing Assistant).
+
 ### 프로젝트 재무 보고서 · Margin Analysis (Public)
 
 - Public의 Margin Analysis는 Universal Journal(`ACDOCA`) 기반이라 원가·수익이
