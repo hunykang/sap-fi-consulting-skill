@@ -2,7 +2,7 @@
   "source": {
     "name": "SAP Config Compare",
     "url": "https://hunykang.github.io/sap-config-compare/",
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "note": "Public Cloud 경로 일부는 원 사이트에서 확인 중으로 표시될 수 있음"
   },
   "entries": [
@@ -280,7 +280,12 @@
         "Cash Position",
         "Liquidity Forecast",
         "자금 포지션",
-        "자금집중"
+        "자금집중",
+        "Asset Accounting Anomaly Detection Agent",
+        "자산 이상 탐지",
+        "Financial Consistency Analysis Agent",
+        "재무 정합성 분석",
+        "3789370"
       ],
       "topic": "에디션 비교",
       "reference": "references/03-edition-comparison.md",
