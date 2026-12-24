@@ -118,6 +118,17 @@ BAdI/키유저 룰이 A, classic BAdI/user exit/BTE는 classic API로
 공통 점검: 인터페이스/대량 전표에도 걸리는가, 역분개 때도
 동작하는가, 활성화 범위(회사코드/레벨)는 어디까지인가.
 
+코딩블록 사용자필드: 표준 계정지정으로 구분되지 않는 관리 축을
+전표와 함께 저장해야 할 때만 추가한다. 참조번호/지정/적요로 끝나면
+만들지 않는다. ECC/PCE는 OXK3에서 CI_COBL에 필드를 추가하고
+서브스크린과 필드 상태 그룹(OBC4)으로 필수/선택/숨김을 통제한다.
+Public은 Custom Fields 앱에서 Accounting: Coding Block context로
+만들며 일반계정 라인에만 적용되고 전표 API에서는 AccountAssignment
+노드에 값을 넣는다. 채권/채무 라인까지 필요하면 Journal Entry Item,
+수익성 특성치이면 Market Segment context를 본다. 필드 추가는
+구조 변경이라 회계 담당 승인이 남고, 입력 경로마다 값이 들어오는지,
+역분개/반제 때 따라가는지, 조회에서 읽히는지를 한 묶음으로 정한다.
+
 ## 4. spec에 반드시 들어갈 것
 
 - 요구 한 줄과 표준 검토 결과 (표준으로 왜 안 됐는지)
