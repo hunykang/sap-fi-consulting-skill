@@ -2,7 +2,7 @@
   "source": {
     "name": "SAP Config Compare",
     "url": "https://hunykang.github.io/sap-config-compare/",
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "note": "Public Cloud 경로 일부는 원 사이트에서 확인 중으로 표시될 수 있음"
   },
   "entries": [
@@ -285,7 +285,17 @@
         "자산 이상 탐지",
         "Financial Consistency Analysis Agent",
         "재무 정합성 분석",
-        "3789370"
+        "3789370",
+        "Accounts Receivable Assistant",
+        "Receivable Account Analysis Agent",
+        "Collection Account Preparation Agent",
+        "Dunning Insights Agent",
+        "Dispute Creation Agent",
+        "Dispute Resolution Agent",
+        "Collections Email Outreach Agent",
+        "채권 회수 에이전트",
+        "독촉 인사이트",
+        "분쟁 케이스 에이전트"
       ],
       "topic": "에디션 비교",
       "reference": "references/03-edition-comparison.md",
