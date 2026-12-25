@@ -163,6 +163,40 @@
   (SAP Community, Exploring AI in SAP Cloud ERP Private 2025 FPS2
   ba-p/14497888; SAP, Financial Closing Assistant).
 
+- **Accounts Receivable Assistant(PCE 중심)**: 채권 회수, 분쟁 처리,
+  여신 위험 관리를 묶는 오케스트레이션 계층으로, 연체 항목, 잔액,
+  분쟁 케이스, 지급 약속, 재제출, 연락 이력을 거래처 단위로 모아
+  보여 준다. 아래 에이전트들은 승인 경계가 서로 다르므로 한 덩어리로
+  설명하지 않는다.
+  - *Receivable Account Analysis Agent*: 잔액, 송장, 에이징, 분쟁,
+    독촉 레벨을 모아 보여 주는 조회/설명 쪽이다. 데이터를 바꾸지
+    않으므로 경계는 조회 권한 범위다.
+  - *Collection Account Preparation Agent*: 회수 담당자가 거래처에
+    연락하기 전에 계정 배경과 다음 조치 후보를 준비한다. 실제
+    연락 내용과 조치는 담당자가 정한다.
+  - *Dunning Insights Agent*: 지급 이력과 독촉 이력을 분석해 다음
+    조치를 제안한다. 독촉 차단 설정/해제 같은 변경은 담당자 승인
+    뒤에 실행하는 경계로 둔다.
+  - *Dispute Creation Agent*: 거래처 메일이나 Joule 프롬프트에서
+    분쟁 케이스를 만들고 문서와 중복 케이스를 검증한다. 케이스
+    생성 자체가 데이터를 바꾸므로 생성 전 확인을 경계로 둔다.
+  - *Dispute Resolution Agent*: 열린 분쟁 케이스를 맥락과 함께
+    보여 주고 해결 다음 조치를 제안한다. 대변메모 같은 해결
+    실행은 담당자가 승인한다.
+  - *Collections Email Outreach Agent*: 연체 회수 메일을 작성해
+    발송하는 쪽이라 회사 밖으로 나가는 실행이다. 발송 전 담당자
+    검토를 경계로 두지 않으면 문안과 금액이 그대로 거래처에
+    나간다.
+  SAP Community 글은 PCE 2025 FPS2 맥락에서 이 어시스턴트와
+  에이전트들을 Early Adopter Care로 소개하고 GA는 2026년 4분기부터
+  2027년 1분기까지 단계적 확대 예정으로 적으며, 최소 릴리스는
+  SAP Note 3789370과 Discovery Center로 확인하라고 안내한다.
+  Public 쪽은 Dispute Resolution Agent와 Accounts Receivable
+  Agent의 베타 소개가 있어, 에디션별 가용 여부와 자격은 테넌트
+  기준으로 확인 필요 (SAP, Accounts Receivable Assistant;
+  SAP Community, Exploring AI in SAP Cloud ERP Private 2025 FPS2
+  ba-p/14497888, SAP UX Q1/2026 Update Part 3 ba-p/14320120).
+
 ### 프로젝트 재무 보고서 · Margin Analysis (Public)
 
 - Public의 Margin Analysis는 Universal Journal(`ACDOCA`) 기반이라 원가·수익이
