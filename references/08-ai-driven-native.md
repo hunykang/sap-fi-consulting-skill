@@ -6,6 +6,7 @@
 개별 Joule 에이전트의 가용 릴리스/자격은
 [03-edition-comparison.md](03-edition-comparison.md)에 정리돼 있으니
 여기서는 판단 기준과 설계 원칙만 다룬다.
+AI-Driven 구축의 상세는 [『S/4HANA FI ZCBO Guide - Why?』](https://wikidocs.net/book/22774)를 본다.
 
 ## 1. 두 갈래 구분
 
