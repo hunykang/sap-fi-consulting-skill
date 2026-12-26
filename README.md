@@ -197,6 +197,6 @@ python scripts/query_config_map.py --query F110 --json
 
 - SAP Help Portal: <https://help.sap.com/>
 - SAP Config Compare: <https://hunykang.github.io/sap-config-compare/>
-- Wikidocs hksap FI 시리즈: [Configuring](https://wikidocs.net/book/21587) / [Usermenu](https://wikidocs.net/book/21803) / [Process Guide](https://wikidocs.net/book/22335) / [프로젝트 일지](https://wikidocs.net/book/22102) / [테크트리](https://wikidocs.net/book/21667)
+- Wikidocs hksap FI 시리즈: [Configuring](https://wikidocs.net/book/21587) / [Usermenu](https://wikidocs.net/book/21803) / [Process Guide](https://wikidocs.net/book/22335) / [ZCBO Guide](https://wikidocs.net/book/22774) / [프로젝트 일지](https://wikidocs.net/book/22102) / [테크트리](https://wikidocs.net/book/21667)
 - 삽질초보 블로그: [깃허브 sap fi 컨설팅 스킬 관련](https://hksap.tistory.com/870)
 - AI 안내: [llms.txt](llms.txt) — 이 스킬 저장소의 AI용 안내 파일 · [비교 가이드 llms.txt](https://hunykang.github.io/sap-config-compare/llms.txt) · [랜딩 llms.txt](https://hunykang.github.io/llms.txt)
