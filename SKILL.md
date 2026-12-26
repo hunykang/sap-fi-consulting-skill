@@ -126,6 +126,6 @@ AI로 바꾸는 갈래(AI-Driven)와 에이전트 전제로 설계된 업무(AI-
 SAP Help Portal을 최종 기준으로 하고, 아래 공개 자료를 학습·라우팅 보조로 쓴다.
 
 - SAP Config Compare: <https://hunykang.github.io/sap-config-compare/>
-- Wikidocs hksap FI 시리즈 5권 (링크 규칙은 답변 형식 9번 참고자료 항목). 절 페이지 번호는
+- Wikidocs hksap FI 시리즈 6권 (링크 규칙은 답변 형식 9번 참고자료 항목). 절 페이지 번호는
   `references/06-wikidocs-index.md`에 적어 둔다. 자동 fetch는 403으로 막히므로 내용은 브라우저로 확인한다.
 - SAP Community 및 국내외 FI/CO 실무 블로그: 개념·문제 패턴 참고용이며 시스템 검증을 대체하지 않음
