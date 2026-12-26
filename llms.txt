@@ -26,6 +26,7 @@
 - [S/4HANA FI Usermenu Guide — why?](https://wikidocs.net/book/21803): 매일 여는 화면(T-code·앱) 뒤의 '왜?'를 따라가는 유저메뉴 해설 (2권)
 - [SAP FI Project 일지 - 트러블슈팅 가이드](https://wikidocs.net/book/22102): 현장에서 발생한 일과 해결 과정을 일지로 엮은 트러블슈팅 기록 (3권)
 - [S/4HANA FI Process Guide — why?](https://wikidocs.net/book/22335): 프로세스 뒤의 '왜?'를 따라가는 FI 프로세스 해설 (4권)
+- [S/4HANA FI ZCBO Guide - Why?](https://wikidocs.net/book/22774): 표준으로 끝나지 않는 요구를 CBO·연계로 푸는 설계 가이드, AI-Driven ZSAP CBO 가이드 (5권)
 - [SAP FI 컨설턴트 테크트리 가이드](https://wikidocs.net/book/21667): FI 컨설턴트로 들어가는 길과 커리어 테크트리 (테크트리)
 - [SAP Configuring 비교 가이드](https://hunykang.github.io/sap-config-compare/): ECC · S/4HANA PCE · Public Cloud 컨피그 항목 비교
 - [삽질초보 블로그](https://hksap.tistory.com/): SAP FI 현장 트러블슈팅과 설정 기록
