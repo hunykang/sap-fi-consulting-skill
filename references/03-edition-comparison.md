@@ -163,6 +163,22 @@
   (SAP Community, Exploring AI in SAP Cloud ERP Private 2025 FPS2
   ba-p/14497888; SAP, Financial Closing Assistant).
 
+- **Accounts Payable Assistant**: 지급 문의(Payment Inquiry Handling
+  Agent)와 반제 제안(Receivables and Payables Clearing Agent)만으로
+  설명하면 절반이다. SAP 소개 기준 이 어시스턴트의 범위는 여섯 갈래다
+  — 지급 문의, 사전검증(속성·컴플라이언스·위험 점검 후 수정 제안),
+  공급업체 은행계좌 검증, 지급 예외 표시·설명·라우팅, 거래처 분석
+  (DPO·현금흐름·할인 기회), 거래처 명세 대사. 갈래들을 묶는 쪽이
+  Accounts Payable Orchestration Agent다. 승인 경계는 갈래마다 다르다:
+  분석·설명은 조회 권한이 중심이지만, 은행계좌 검증 결과로 마스터를
+  바꾸거나 예외를 해소해 지급을 실행하는 단계는 담당자 승인이
+  경계다. 특히 은행계좌 변경은 에이전트 제안만으로 반영하지 않고
+  별도 확인 절차를 거치는 쪽으로 설계한다. PCE 2025 FPS2 맥락에서는
+  Early Adopter Care로 소개되고 GA는 2026년 4분기부터 2027년 1분기까지
+  단계적 확대 예정이며, Public 쪽 에이전트별 릴리스·자격은 테넌트
+  기준으로 확인 필요 (SAP Community, Exploring AI in SAP Cloud ERP
+  Private 2025 FPS2 ba-p/14497888; SAP News, AI Release Highlights
+  Q3 2026).
 - **Accounts Receivable Assistant(PCE 중심)**: 채권 회수, 분쟁 처리,
   여신 위험 관리를 묶는 오케스트레이션 계층으로, 연체 항목, 잔액,
   분쟁 케이스, 지급 약속, 재제출, 연락 이력을 거래처 단위로 모아
