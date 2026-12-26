@@ -4,7 +4,8 @@
 
 - 링크 형식: `https://wikidocs.net/<번호>` (예: 02-23 회계전표 대체 → https://wikidocs.net/449008)
 - 질문 주제와 직접 닿는 절만 한두 개 단다. 닿는 절이 없으면 달지 않는다.
-- 우선순위: 설정 → Configuring, 화면·T-code → Usermenu, 업무 흐름 → Process Guide, 현장 사례 → 프로젝트 일지, 커리어 → 테크트리
+- 우선순위: 설정 → Configuring, 화면·T-code → Usermenu, 업무 흐름 → Process Guide, CBO·연계 설계 → ZCBO Guide, 현장 사례 → 프로젝트 일지, 커리어 → 테크트리
+- 5권 ZCBO Guide(book 22774, 2026-12-26 공개)는 절 페이지 ID가 아직 확인되지 않아 절 색인을 넣지 않았다. ID가 확인되면 이 파일에 5권 절 색인을 추가한다. 그전까지 5권 절 딥링크는 달지 않는다.
 - 목차는 2026-12-17 기준이다. 절이 추가·변경되면 이 파일을 갱신한다.
 
 ## 1권 Configuring (book 21587)
