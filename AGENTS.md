@@ -53,7 +53,7 @@ source of truth; this file only routes you to it.
    원문을 확인하지 못한 건 "(확인 필요)"로 표시한다. 단정하지 않는다.
 6. 워딩은 보통의 SAP 프로젝트 언어로 쓴다. Scope Item은 "스콥 아이템",
    전표는 "건"으로 세고, 3-way matching·특별GL 표기를 쓴다.
-7. 참고자료 링크는 우리 책(위키독스 5권·config 사이트) 중 닿는 페이지만
+7. 참고자료 링크는 우리 책(위키독스 6권·config 사이트) 중 닿는 페이지만
    한두 개 단다. 절 딥링크를 알면 책 소개보다 절 링크를 우선한다.
 8. 커밋 메시지는 무엇을 왜 바꿨는지 한 줄로 쓴다.
 9. 커밋 author는 이름 "hksap", 메일은 GitHub noreply 메일만 쓴다.
