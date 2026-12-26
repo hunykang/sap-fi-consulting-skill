@@ -2,7 +2,7 @@
   "source": {
     "name": "SAP Config Compare",
     "url": "https://hunykang.github.io/sap-config-compare/",
-    "checked": "2026-12-25",
+    "checked": "2026-12-26",
     "note": "Public Cloud 경로 일부는 원 사이트에서 확인 중으로 표시될 수 있음"
   },
   "entries": [
@@ -295,7 +295,16 @@
         "Collections Email Outreach Agent",
         "채권 회수 에이전트",
         "독촉 인사이트",
-        "분쟁 케이스 에이전트"
+        "분쟁 케이스 에이전트",
+        "Accounts Payable Orchestration Agent",
+        "지급 오케스트레이션",
+        "은행계좌 검증",
+        "bank validation",
+        "지급 사전검증",
+        "pre-validation",
+        "거래처 분석",
+        "vendor analytics",
+        "DPO"
       ],
       "topic": "에디션 비교",
       "reference": "references/03-edition-comparison.md",
