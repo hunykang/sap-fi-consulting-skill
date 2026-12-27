@@ -179,6 +179,18 @@
   기준으로 확인 필요 (SAP Community, Exploring AI in SAP Cloud ERP
   Private 2025 FPS2 ba-p/14497888; SAP News, AI Release Highlights
   Q3 2026).
+- **Invoicing Assistant**: Accounts Payable Assistant와 헷갈리지만
+  맡는 구간이 다르다. AP Assistant가 지급 문의·지급 예외처럼
+  이미 전기된 채무의 뒤쪽을 본다면, Invoicing Assistant는 송장
+  수취(capture), 중복 송장 탐지, 지급 제안(payment proposal)까지
+  송장 처리 앞쪽을 자동화해 지급 일정까지 잇는 쪽으로 소개된다.
+  승인 경계는 구간마다 나눈다: 송장 데이터 추출과 중복 의심
+  표시는 에이전트가 해도 되지만, 계정지정·세금 판정을 확정해
+  송장을 전기하거나 지급 제안을 확정하는 단계는 담당자 승인이
+  경계다. 중복으로 표시된 송장을 지우는 판단도 마찬가지다.
+  에디션·릴리스별 가용 범위와 자격은 테넌트 기준으로 확인 필요
+  (SAP News, Enabling Autonomous Spend Management, Sapphire 2026;
+  SAP, Joule Assistants).
 - **Accounts Receivable Assistant(PCE 중심)**: 채권 회수, 분쟁 처리,
   여신 위험 관리를 묶는 오케스트레이션 계층으로, 연체 항목, 잔액,
   분쟁 케이스, 지급 약속, 재제출, 연락 이력을 거래처 단위로 모아
