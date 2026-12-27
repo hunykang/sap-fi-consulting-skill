@@ -2,7 +2,7 @@
   "source": {
     "name": "SAP Config Compare",
     "url": "https://hunykang.github.io/sap-config-compare/",
-    "checked": "2026-12-26",
+    "checked": "2026-12-27",
     "note": "Public Cloud 경로 일부는 원 사이트에서 확인 중으로 표시될 수 있음"
   },
   "entries": [
@@ -304,7 +304,12 @@
         "pre-validation",
         "거래처 분석",
         "vendor analytics",
-        "DPO"
+        "DPO",
+        "Invoicing Assistant",
+        "송장 처리 에이전트",
+        "중복 송장 탐지",
+        "duplicate detection",
+        "지급 제안 에이전트"
       ],
       "topic": "에디션 비교",
       "reference": "references/03-edition-comparison.md",
