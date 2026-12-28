@@ -1452,6 +1452,14 @@ FI에서 CBO로 가장 많이 개발하는 부분은 전표를 만드는 로직�
 - released 확인과 필드 제공 확인은 분리한다. 뷰가
   released여도 필요한 필드, 키유저 사용 가능 범위,
   행 중복 축은 테넌트 릴리스에서 다시 대조한다.
+- 매출채권 쪽 조회 뷰는 이름이 비슷해도 목록에 없는
+  후보를 spec에 남기지 않는다. 신용관리 한도와 노출은
+  I_CreditManagementAccount, I_CreditManagementSegment,
+  I_CreditExposureItem, 조건계약과 정산 문서는
+  I_ConditionContract, I_ConditionDocument가 퍼블릭 최신
+  목록에서 released로 확인된다. 고객 미결 후보로 적히던
+  I_CustomerLineItem은 같은 목록에 없어 확정 후보에서
+  빼고 I_OperationalAcctgDocItem으로 읽는다.
 - QnA는 본문 반복이 아니라 헷갈리는 지점에서 발굴한다.
   중복 수신, 부분 성공, 취소 전파, 마감 뒤 늦은 도착,
   1원 차이, 상태값 불일치처럼 운영에서 실제로 묻는
