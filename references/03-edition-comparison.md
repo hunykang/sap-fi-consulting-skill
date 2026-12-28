@@ -191,6 +191,24 @@
   에디션·릴리스별 가용 범위와 자격은 테넌트 기준으로 확인 필요
   (SAP News, Enabling Autonomous Spend Management, Sapphire 2026;
   SAP, Joule Assistants).
+- **Billing Assistant**: Invoicing Assistant가 매입 송장 쪽이라면
+  Billing Assistant는 매출 청구 쪽이다. SAP 소개 기준 구성은 청구
+  기한 목록(billing due list) 우선순위와 청구문서 생성(Billing
+  Creation Agent), 비정상 세금 계산과 이상 청구 표시(Billing
+  Anomaly Agent), 채권 쪽 청구 전기 오류 설명과 수정 제안(Billing
+  Posting Agent), 분쟁이나 사용자 요청에 따른 청구 취소와 재발행
+  (Billing Adjustment Agent), 오류 메시지 설명(Error Explanation
+  and Resolution Agent), 프로젝트 청구 가격 검증(Project Billing
+  Price Verification Agent)을 Billing Orchestration Agent가 묶는
+  형태다. FI 담당자가 볼 지점은 청구문서가 회계전표로 넘어가는
+  구간이다. 계정결정(VKOA)과 세금코드가 틀리면 청구문서는 만들어져도
+  전기가 막히거나 매출과 부가세가 어긋난 채 전기되므로, 이상 표시와
+  오류 설명은 에이전트가 해도 되지만 청구문서 생성 확정, 전기 확정,
+  취소와 재발행 실행은 담당자 승인이 경계다. 특히 취소 후 재발행은
+  매출 취소 전표와 세금 신고 금액에 닿으므로 분쟁 사유와 승인 기록을
+  함께 남기는 쪽으로 설계한다. 에디션과 릴리스별 가용 범위, 자격은
+  테넌트 기준으로 확인 필요 (SAP, Billing Assistant 공식 소개
+  페이지).
 - **Accounts Receivable Assistant(PCE 중심)**: 채권 회수, 분쟁 처리,
   여신 위험 관리를 묶는 오케스트레이션 계층으로, 연체 항목, 잔액,
   분쟁 케이스, 지급 약속, 재제출, 연락 이력을 거래처 단위로 모아
