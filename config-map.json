@@ -2,7 +2,7 @@
   "source": {
     "name": "SAP Config Compare",
     "url": "https://hunykang.github.io/sap-config-compare/",
-    "checked": "2026-12-28",
+    "checked": "2026-12-29",
     "note": "Public Cloud 경로 일부는 원 사이트에서 확인 중으로 표시될 수 있음"
   },
   "entries": [
@@ -317,7 +317,19 @@
         "Billing Adjustment Agent",
         "billing due list",
         "청구 기한 목록",
-        "매출 청구 에이전트"
+        "매출 청구 에이전트",
+        "Recurring Receivables Assistant",
+        "Subscription Lifecycle Agent",
+        "Convergent Invoice Execution Agent",
+        "Collection Insights Agent",
+        "Contract Account Risk Insights Agent",
+        "Contract Accounting Payment Resolution Agent",
+        "BRIM",
+        "구독 청구 에이전트",
+        "반복 채권 에이전트",
+        "Tax and Compliance Assistant",
+        "세무 준수 에이전트",
+        "BEPS Pillar 2"
       ],
       "topic": "에디션 비교",
       "reference": "references/03-edition-comparison.md",
