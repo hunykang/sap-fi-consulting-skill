@@ -243,6 +243,43 @@
   SAP Community, Exploring AI in SAP Cloud ERP Private 2025 FPS2
   ba-p/14497888, SAP UX Q1/2026 Update Part 3 ba-p/14320120).
 
+- **Recurring Receivables Assistant**: Accounts Receivable
+  Assistant가 일반 채권 회수 쪽이라면 이쪽은 구독·반복 청구
+  (BRIM) 쪽이다. SAP 소개 기준 구성은 구독 계약 변경
+  (Subscription Lifecycle Agent), 통합청구(Convergent Invoicing)
+  청구 오류 탐지와 수정(Convergent Invoice Execution Agent),
+  회수 우선순위와 다음 조치 제안(Collection Insights Agent),
+  계약계정 연체 위험 점수 설명(Contract Account Risk Insights
+  Agent), 미확인 입금 탐색과 오배분 재배정 제안(Contract
+  Accounting Payment Resolution Agent)을 묶는 형태다. FI 담당자가
+  볼 지점은 청구 수정과 입금 재배정이 계약계정 잔액과 매출
+  전기, 부가세에 닿는 구간이다. 오류 탐지, 위험 점수 설명,
+  회수 우선순위 제안은 에이전트가 해도 되지만 청구서 수정
+  실행, 구독 계약 변경 확정, 오배분 입금 재배정 실행은 담당자
+  승인이 경계다. 특히 청구 수정은 취소와 재발행으로 이어져
+  매출 취소 전표와 세금 신고 금액에 닿으므로 수정 사유와 승인
+  기록을 함께 남긴다. SAP Community 글은 PCE 2025 FPS2 맥락에서
+  Early Adopter Care로 소개하고 GA는 2026년 4분기부터 2027년
+  1분기까지 단계적 확대 예정으로 적으며, 최소 릴리스는 SAP Note
+  3789370과 Discovery Center로 확인하라고 안내한다. 에디션별
+  가용 여부와 자격은 테넌트 기준으로 확인 필요 (SAP Community,
+  Exploring AI in SAP Cloud ERP Private 2025 FPS2 ba-p/14497888;
+  SAP, Recurring Receivables Assistant 공식 소개 페이지).
+- **Tax and Compliance Assistant**: 세무와 규제 준수를 묶는
+  어시스턴트로, SAP 소개 기준 전 세계 세무와 규제 준수, 현지
+  업무 관행을 자율적으로 운영하는 쪽이다. SAP Community 글은
+  BEPS Pillar 2와 글로벌 e-invoicing 의무를 대표 범위로 적고,
+  SAP Joule Assistants 목록에서는 세무 준수와 규제 요건 관리로
+  소개한다. FI 담당자가 볼 지점은 DRC eDocument 오류 해결,
+  법정 보고 분석처럼 이미 있는 에이전트들과 이 어시스턴트의
+  역할 구분이다. 법령 변경 모니터링, 오류 원인 설명, 보고
+  분석은 에이전트가 해도 되지만 세금 처리 판단 확정, 신고
+  제출 실행, e-invoicing 재전송 확정은 담당자 승인이 경계다.
+  세무 쪽은 깊게 단정하지 않고, 가용 상태(Early Adopter Care
+  여부 포함)와 에디션별 범위는 테넌트 기준으로 확인 필요
+  (SAP, Tax and Trade Management 공식 소개 페이지; SAP
+  Community, SAP Joule Assistants Plug & Play ba-p/14511969).
+
 ### 프로젝트 재무 보고서 · Margin Analysis (Public)
 
 - Public의 Margin Analysis는 Universal Journal(`ACDOCA`) 기반이라 원가·수익이
