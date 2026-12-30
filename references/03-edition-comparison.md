@@ -279,6 +279,34 @@
   여부 포함)와 에디션별 범위는 테넌트 기준으로 확인 필요
   (SAP, Tax and Trade Management 공식 소개 페이지; SAP
   Community, SAP Joule Assistants Plug & Play ba-p/14511969).
+- **Financial Consolidation Assistant**: Financial Closing
+  Assistant가 개별 회사 결산 쪽이라면 이쪽은 그룹 연결결산
+  쪽이다. SAP 소개 기준 구성은 법인별 제출 데이터 수집,
+  검증, 제출을 돕는 Financial Consolidation Data Submission
+  Agent, 기간, 버전, 속성, 언어에 걸친 연결 기준정보를 비교,
+  유지하는 Financial Consolidation Master Data Agent, 그리고
+  이를 묶는 Financial Consolidation Orchestration Agent다.
+  FI 담당자가 볼 지점은 제출 전 검증 오류가 로컬 계정에서
+  그룹 보고항목으로의 매핑, 내부거래 파트너 정보 누락에서
+  주로 나온다는 점이다. 오류 탐지와 수정 제안, 기준정보
+  차이 설명은 에이전트가 해도 되지만 제출 확정, 연결
+  기준정보 변경 확정, 연결 실행과 조정 전표 확정은 담당자
+  승인이 경계다. SAP는 단계적 GA가 진행 중이라고 소개하며,
+  에디션별 가용 여부와 자격은 테넌트 기준으로 확인 필요
+  (SAP, Financial Consolidation Assistant 공식 소개 페이지;
+  SAP, Joule Assistants for Finance 공식 소개 페이지).
+- **Overhead Accounting Assistant**: 간접비 배부와 정산 쪽
+  어시스턴트로, SAP Connect 2026 안내 기준 배부 정의 유지,
+  원가센터와 손익센터 대량 변경, 통계키피겨(SKF) 유지,
+  배부 결과와 통계 분석을 지원할 예정이다. FI, CO 담당자가
+  볼 지점은 배부 사이클과 정산 규칙 변경이 기간 말 원가
+  흐름 전체에 닿는다는 점이다. 배부 결과 설명, 이상치 탐지,
+  변경 후보 제안은 에이전트가 해도 되지만 배부 정의와 정산
+  규칙 변경 확정, 원가센터와 손익센터 대량 변경 실행,
+  배부와 정산 실행은 담당자 승인이 경계다. 안내 문구가
+  예정형이라 정식 출시 시점과 에디션별 범위는 확인 필요
+  (SAP, SAP Connect 2026 Innovation News Guide; SAP,
+  Joule Assistants for Finance 공식 소개 페이지).
 
 ### 프로젝트 재무 보고서 · Margin Analysis (Public)
 
