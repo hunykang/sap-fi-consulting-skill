@@ -2,7 +2,7 @@
   "source": {
     "name": "SAP Config Compare",
     "url": "https://hunykang.github.io/sap-config-compare/",
-    "checked": "2026-12-29",
+    "checked": "2026-12-30",
     "note": "Public Cloud 경로 일부는 원 사이트에서 확인 중으로 표시될 수 있음"
   },
   "entries": [
@@ -329,7 +329,15 @@
         "반복 채권 에이전트",
         "Tax and Compliance Assistant",
         "세무 준수 에이전트",
-        "BEPS Pillar 2"
+        "BEPS Pillar 2",
+        "Financial Consolidation Assistant",
+        "연결결산 에이전트",
+        "Data Submission Agent",
+        "그룹결산 제출 검증",
+        "Overhead Accounting Assistant",
+        "간접비 배부 에이전트",
+        "배부 정의 유지",
+        "통계키피겨"
       ],
       "topic": "에디션 비교",
       "reference": "references/03-edition-comparison.md",
