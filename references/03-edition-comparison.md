@@ -307,6 +307,26 @@
   예정형이라 정식 출시 시점과 에디션별 범위는 확인 필요
   (SAP, SAP Connect 2026 Innovation News Guide; SAP,
   Joule Assistants for Finance 공식 소개 페이지).
+- **Revenue Recognition Assistant**: Billing Assistant가 청구문서
+  생성과 전기 구간이라면 이쪽은 수익인식 판단 구간이다. SAP 소개
+  기준 구성은 결산을 막기 전에 수익 회계 오류를 탐지, 진단하는
+  Revenue Accounting Closing Agent, IFRS 15 기준 복수요소계약
+  (MEA) 결합 후보를 분석, 제안하는 Revenue Recognition Contract
+  Combination Agent, 판매와 서비스 거래의 이벤트 기반 수익인식
+  설정과 계산을 설명하는 Revenue Recognition Insights Agent
+  (Sales, Services)를 묶는 형태다. 거래처별, 기간별 계약을 여러
+  SAP 애플리케이션에 걸쳐 검토해 MEA 결합 후보를 제안하고,
+  제안마다 적용한 수익인식 지침과 정책 인용을 붙이며, "왜 숫자가
+  안 맞는가, 왜 매출이 전기되지 않았는가" 같은 질문에 답한다.
+  FI 담당자가 볼 지점은 결합 판단이 수행의무 식별과 거래가격
+  배분, 계약자산과 계약부채 잔액으로 이어지는 구간이다. 계산
+  설명, 오류 탐지, 결합 후보와 수정 단계 제안은 에이전트가 해도
+  되지만 MEA 결합 확정, 수익인식 정책 판단 확정, 정정 실행은
+  담당자 승인이 경계다. SAP 소개도 정정 실행은 사람 승인 뒤로
+  적는다. 이벤트 기반 수익인식 자체의 설정과 분개는
+  references/02의 EBRR 구간과 함께 본다. 정식 출시 시점과
+  에디션별 가용 범위, 자격은 테넌트 기준으로 확인 필요
+  (SAP, Revenue Recognition Assistant 공식 소개 페이지).
 
 ### 프로젝트 재무 보고서 · Margin Analysis (Public)
 
