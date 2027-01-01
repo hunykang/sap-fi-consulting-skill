@@ -327,6 +327,20 @@
   references/02의 EBRR 구간과 함께 본다. 정식 출시 시점과
   에디션별 가용 범위, 자격은 테넌트 기준으로 확인 필요
   (SAP, Revenue Recognition Assistant 공식 소개 페이지).
+- **Financial Planning Assistant**: 계획, 전망 구간이다. 변화 신호를
+  감지해 사업 영향을 분석하고 실행안을 추천하는 형태로 소개되며,
+  SAP Enterprise Planning과 Analytics Cloud 기반 연속 계획과 닿는다.
+  영향 분석과 시나리오, 실행안 추천은 에이전트가 해도 되지만 계획
+  확정과 예산 반영은 담당자 승인이 경계다. 정식 출시와 에디션별
+  범위는 확인 필요 (SAP, Joule Assistants for Finance 공식 소개
+  페이지; SAP Community ba-p/14511969).
+- **Expense Management Assistant**: 경비 보고와 환급 구간이다.
+  영수증부터 환급까지 경비 보고 자동화를 지향하며, Concur 쪽
+  Expense Automation, Validation Agent와 닿는다. 경비 초안 작성과
+  정책 위반 탐지, 수정 안내는 에이전트가 해도 되지만 제출, 승인과
+  환급 확정은 담당자 승인이 경계다. 정식 출시와 에디션별 범위는
+  확인 필요 (SAP, Joule Assistants 공식 소개 페이지; SAP Concur,
+  Joule with SAP Concur).
 
 ### 프로젝트 재무 보고서 · Margin Analysis (Public)
 
