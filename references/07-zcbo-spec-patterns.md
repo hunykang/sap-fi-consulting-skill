@@ -92,6 +92,56 @@ FI에서 표준으로 처리하지 않고 CBO(고객 개발)로 만들거나 외
 - 원고 표기: 레벨 정의 표는 한 곳에만 두고, 절마다 그 절의 A 형태와
   고유한 B 판단 한 줄만 적는다. A-D 판정 열을 절마다 반복하지 않는다.
 
+### 2-1. Clean Core 레벨 공식 근거 (FI에서 자주 쓰는 것)
+
+등급표가 두 개이고 기준이 다르다. SAP 안에서 만드는 확장은 SAP Note
+3578329, 시스템 간 연동은 SAP Note 3690029로 본다. 같은 IDoc도
+확장 기준과 연동 기준의 등급이 다를 수 있으니 어느 표인지 함께 적는다.
+
+확장 (SAP Note 3578329 v21):
+
+| 기술 | 레벨 | 대안 |
+|---|---|---|
+| Manage Substitution/Validation Rules 앱 | A | Public 사용 가능 |
+| `GGB0`/`GGB1` 점검/대체 | B | 위 앱 |
+| 신형(kernel) BAdI | A | Public은 released BAdI만 |
+| classic BAdI, `SMOD`/`CMOD`, BTE | B | 신형 BAdI (BTE는 Note 3641991 참조) |
+| SD/LE user exit, `VOFM` | B/D | 경우별 판정, Note 3589866 |
+| 암시적/명시적 Enhancement (Point, Section) | D | 신형 BAdI |
+| BDC | B/C | BDC 펑션은 B, 표준 트랜잭션 입력 세션은 C |
+| 개별 BAPI | B/C/D | BAPI마다 따로 확인 |
+| SAP Query | C | CDS 뷰 |
+| ALV 조회 / ALV 편집 | B / C | Fiori |
+
+연동 (SAP Note 3690029 v8):
+
+| 기술 | 레벨 | Public |
+|---|---|---|
+| OData(V4 우선), SOA Manager 웹서비스, RAP 이벤트 | A | 가능 |
+| BAPI(RFC), IDoc(HTTPS) | B | IDoc(HTTPS)은 일부만 지원, BAPI(RFC)는 미지원 |
+| ABAP Proxy (SOA Manager / XI) | B / C | 일부 / 불가 |
+| IDoc(RFC), SLT | C | 불가 |
+| Flat File, SFTP, FTP, JDBC/ODBC | D | 불가 |
+| ODP-RFC 추출 | 금지 | API Policy, SAP Note 3255746 |
+
+- **펌뱅킹/은행 파일**: SFTP 파일 연동은 D로 분류되므로 신규 설계는
+  API 연동을 먼저 검토한다. 은행이나 중개 서비스가 파일만 지원하면
+  그 사유, 대사/재처리 통제, 전환 계획을 spec에 예외로 남긴다.
+  D는 아키텍처 등급이지 사용 금지나 회계 오류라는 뜻이 아니다.
+- **전표 생성**: `BAPI_ACC_DOCUMENT_POST`,
+  `POSTING_INTERFACE_CLEARING`은 classic API로 등재돼 B로 본다.
+  ABAP Cloud 안에서는 released RAP BO `I_JournalEntryTP`를 검토한다.
+- **내부 테이블 조회 대체** (SAP 지정 후속 CDS): `ACDOCA` →
+  `I_GLAccountLineItem`/`I_JournalEntryItem`, `BKPF` → `I_JournalEntry`,
+  `BSEG` → `I_OperationalAcctgDocItem`, `SKA1` →
+  `I_GLAccountInChartOfAccounts`, `SKB1` → `I_GLAccountInCompanyCode`,
+  `KNA1`/`KNB1` → `I_Customer`/`I_CustomerCompany`,
+  `LFA1`/`LFB1` → `I_Supplier`/`I_SupplierCompany`.
+- 근거: [SAP/ai-skills-library](https://github.com/SAP/ai-skills-library)의
+  Note 요약본과 Cloudification Repository 데이터(Private 2025 FPS02),
+  2027-01-01 확인. Note 원문은 S-User로 확인하고, 오브젝트 등급은
+  대상 릴리스의 ATC 결과로 확정한다 (확인 필요).
+
 ## 3. FI 확장 지점 고르기 — 점검/대체/exit/BAdI/BTE
 
 표준 프로세스 안에서 전표를 막거나 바꾸는 요구는 on-stack 확장
@@ -115,8 +165,8 @@ FI에서 표준으로 처리하지 않고 CBO(고객 개발)로 만들거나 외
 에디션: Public에서는 GGB0/GGB1/user exit/BTE가 없고,
 Manage Substitution/Validation Rules 앱(F4406)과 Custom Logic
 (released BAdI)이 대체 수단이다. clean core 레벨은 released
-BAdI/키유저 룰이 A, classic BAdI/user exit/BTE는 classic API로
-지명된 경우 B다. 오브젝트별 레벨과 Public 대체 수단은
+BAdI/키유저 룰이 A, GGB0/GGB1/classic BAdI/SMOD·CMOD/BTE가 B다
+(기술별 등급과 근거는 2-1). 오브젝트별 레벨과 Public 대체 수단은
 릴리스별로 확인한다 (확인 필요).
 
 공통 점검: 인터페이스/대량 전표에도 걸리는가, 역분개 때도
