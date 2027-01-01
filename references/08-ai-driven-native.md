@@ -557,3 +557,34 @@ MVP(가장 작은 형태로 먼저 만들어 검증하는 것)로
 - **기존 자산 우선**: 새 CBO나 규칙을 만들기 전에 이미 있는 Z 테이블, 함수,
   설정, 표준 에이전트를 먼저 목록화해 재사용 후보를 제시한다. 신규 개발은
   재사용이 안 되는 이유를 적고 나서 제안한다.
+
+## ADT MCP 라이브 연결 안내
+
+ADT MCP 서버를 실제 시스템에 붙이는 것은 문서 조회와 다른 단계다.
+연결 전에 자격증명과 승인 경계 설계가 먼저고, 그 설계가 없으면
+연결하지 않는다.
+
+- **무엇인가**: ADT MCP 서버는 VS Code용 ABAP Development Tools 확장에
+  내장된 로컬 HTTP 서버로, 보안상 기본값은 비활성이고 확장 설정에서
+  켜야 동작한다. 패키지/이관 요청 생성, RAP 앱 생성, 오브젝트 활성화
+  같은 ABAP 개발 기능을 호환 코딩 에이전트에 도구로 노출한다.
+  지원 오브젝트와 백엔드 릴리스 전제는 버전에 따라 다르므로
+  테넌트와 확장 버전으로 확인한다 (확인 필요).
+- **읽기 전용이 기본**: 처음 연결은 오브젝트 읽기와 조회만 연다.
+  소스 편집 도구는 필요할 때만 켜고, 켤 때는 대상 개발 패키지를
+  좁혀 정한다.
+- **변경은 승인 후**: 소스 편집, 오브젝트 생성/활성화, 이관 요청
+  생성은 담당자가 영향 범위를 확인하고 승인한 뒤에 실행한다.
+  에이전트가 만든 변경은 diff로 먼저 보여 준다.
+- **QA/운영 쓰기 차단**: 연결 대상은 개발 시스템으로 한정한다.
+  QA와 운영 시스템에는 쓰기 권한으로 연결하지 않고, 운영 반영은
+  이관 절차를 거친다.
+- **자격증명은 문서에 적지 않는다**: 시스템 주소, 사용자, 토큰 같은
+  자격증명은 스킬 문서, 저장소, 프롬프트에 적지 않는다. 연결 정보는
+  각자의 개발 환경 설정에만 두고, 토큰이 노출되면 재발급한다.
+- **FI 관점 경계**: 라이브 연결로 실제 전표/미결항목 데이터를 읽을 때도
+  조회 권한 범위와 민감 데이터 로그 범위를 먼저 정한다. 전기, 반제,
+  지급 같은 장부 변경은 라이브 연결이 있어도 승인 경계 뒤에 남는다.
+
+참고: [SAP Developer Center — Enable the ADT MCP Server in ABAP Development Tools for VS Code](https://developers.sap.com/tutorials/abap-dev-adt-mcp-server-tools/),
+[SAP Community — ABAP Development Tools for Visual Studio Code 출시 안내](https://community.sap.com/t5/technology-blog-posts-by-sap/abap-development-tools-for-visual-studio-code-is-now-available-on-the-vs/ba-p/14402120)
