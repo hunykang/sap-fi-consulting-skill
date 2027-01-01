@@ -2,7 +2,7 @@
   "source": {
     "name": "SAP Config Compare",
     "url": "https://hunykang.github.io/sap-config-compare/",
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "note": "Public Cloud 경로 일부는 원 사이트에서 확인 중으로 표시될 수 있음"
   },
   "entries": [
@@ -344,7 +344,15 @@
         "수익인식 에이전트",
         "복수요소계약",
         "MEA 결합",
-        "IFRS 15 에이전트"
+        "IFRS 15 에이전트",
+        "Financial Planning Assistant",
+        "재무 계획 에이전트",
+        "Enterprise Planning",
+        "연속 계획",
+        "Expense Management Assistant",
+        "경비 관리 에이전트",
+        "Expense Automation Agent",
+        "경비 환급 자동화"
       ],
       "topic": "에디션 비교",
       "reference": "references/03-edition-comparison.md",
