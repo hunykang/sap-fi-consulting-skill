@@ -103,6 +103,15 @@ https://github.com/hunykang/sap-fi-consulting-skill
 
 계속 쓰려면 아래 방법 중 하나로 한 번만 설치해 두는 편이 편합니다.
 
+### skills CLI (여러 에이전트 공통)
+
+```bash
+npx skills add hunykang/sap-fi-consulting-skill
+```
+
+skills CLI를 지원하는 에이전트(Claude Code, Codex, Cursor 등)에서 쓸 수
+있습니다. 지원 범위는 도구마다 다르므로 설치 후 스킬이 로드되는지 확인하세요.
+
 ### Claude Code (개인 전역)
 
 ```bash
