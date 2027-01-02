@@ -341,6 +341,13 @@
   환급 확정은 담당자 승인이 경계다. 정식 출시와 에디션별 범위는
   확인 필요 (SAP, Joule Assistants 공식 소개 페이지; SAP Concur,
   Joule with SAP Concur).
+- **Disclosure Assistant**: 외부 공시 마지막 구간이다. SAP Enterprise
+  Financial Consolidation 안에서 데이터 수집, 태깅 제안, 서술 초안,
+  발행 전 정합성 검증을 돕는 형태로 소개되며, Early Adopter Care는
+  2027년 1분기 예정으로 안내됐다. 초안과 태깅 제안, 정합성 점검은
+  에이전트가 해도 되지만 공시 내용 확정과 발행 승인은 담당자 경계다.
+  기존 SAP Disclosure Management와 같은 제품으로 단정하지 않는다
+  (SAP Connect 2026 Innovation News Guide; SAP Community ba-p/14517134).
 
 ### 프로젝트 재무 보고서 · Margin Analysis (Public)
 
